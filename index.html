@@ -4,16 +4,19 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Shintyadhita's Portfolio</title>
-<link rel="icon" type="image/x-icon" href="img/logo.png"/>
+<link rel="icon" type="image/png" href="img/logo.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" />
+<script>document.documentElement.classList.add('js');</script>
 <style>
   /* ── RESET & ROOT ───────────────────────────────────────── */
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
+    /* Brand (original palette) */
     --navy:        #0D2340;
+    --navy-raised: #142E52;
     --blue:        #1A4A8A;
     --blue-mid:    #2563C4;
     --sky:         #4A90D9;
@@ -21,126 +24,220 @@
     --teal:        #1A7A6E;
     --teal-light:  #E3F4F1;
     --amber:       #C47A1A;
+    --amber-ink:   #94570C;   /* amber darkened for text contrast */
     --amber-light: #FDF3E3;
+
+    /* Role tints on navy (original values) */
+    --ba-on-navy:  #7EB3F5;
+    --sa-on-navy:  #6ECFBF;
+    --pm-on-navy:  #F5CC7E;
+
+    /* Neutrals */
     --cream:       #F9F7F3;
     --warm-gray:   #F2EFE9;
+    --white:       #FFFFFF;
     --text:        #1A1A1A;
     --text-mid:    #4A4A4A;
-    --text-muted:  #7A7A7A;
+    --text-muted:  #6B665E;
     --border:      #E2DDD6;
-    --white:       #FFFFFF;
+
+    /* On navy */
+    --on-navy:       rgba(255,255,255,0.94);
+    --on-navy-mid:   rgba(255,255,255,0.74);
+    --on-navy-muted: rgba(255,255,255,0.58);
+    --on-navy-line:  rgba(255,255,255,0.12);
+
     --serif: 'DM Serif Display', Georgia, serif;
     --sans:  'DM Sans', system-ui, sans-serif;
+    --ease:  cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
   body {
     font-family: var(--sans);
     background: var(--cream);
     color: var(--text);
-    font-size: 15px;
+    font-size: 16px;
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
   }
 
-  /* ── LAYOUT WRAP ───────────────────────────────────────── */
-  .wrap { max-width: 960px; margin: 0 auto; padding: 0 40px; }
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--blue-mid);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  .on-navy a:focus-visible { outline-color: var(--sky); }
+
+  .skip-link {
+    position: absolute;
+    left: 16px; top: -48px;
+    z-index: 200;
+    background: var(--navy);
+    color: var(--white);
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    text-decoration: none;
+  }
+  .skip-link:focus { top: 12px; }
+
+  /* ── GRID ──────────────────────────────────────────────── */
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+
+  .index-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+  }
+
+  .rail    { grid-column: 1 / 4; }
+  .content { grid-column: 4 / 13; }
 
   /* ── NAV ───────────────────────────────────────────────── */
   nav {
     position: fixed;
     top: 0; left: 0; right: 0;
     z-index: 100;
-    height: 60px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 40px;
-    background: rgba(249,247,243,0.92);
+    height: 64px;
+    background: rgba(249,247,243,0.94);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border);
   }
 
+  .nav-inner {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
   .nav-logo {
     font-family: var(--serif);
-    font-size: 16px;
+    font-size: 18px;
+    line-height: 1;
     color: var(--navy);
     text-decoration: none;
-    letter-spacing: -0.01em;
   }
 
   .nav-links {
     display: flex;
-    gap: 2rem;
+    gap: 32px;
     list-style: none;
   }
 
   .nav-links a {
-    font-size: 13px;
-    font-weight: 400;
-    color: var(--text-muted);
-    text-decoration: none;
-    letter-spacing: 0.02em;
-    transition: color 0.2s;
-  }
-
-  .nav-links a:hover { color: var(--blue-mid); }
-
-  /* ── HERO / COVER ──────────────────────────────────────── */
-  .hero {
-    background: var(--navy);
-    color: var(--white);
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
     position: relative;
-    overflow: hidden;
-    padding-top: 60px;
+    display: inline-block;
+    padding: 8px 0;
+    font-size: 14px;
+    color: var(--text-mid);
+    text-decoration: none;
+    transition: color 150ms var(--ease);
   }
 
-
-  .hero::before {
+  .nav-links a::after {
     content: '';
     position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(ellipse 60% 50% at 80% 20%, rgba(37,99,196,0.35) 0%, transparent 60%),
-      radial-gradient(ellipse 40% 60% at 10% 80%, rgba(26,74,138,0.4) 0%, transparent 60%);
+    left: 0; right: 0; bottom: 2px;
+    height: 1.5px;
+    background: var(--blue-mid);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 200ms var(--ease);
   }
 
-  .hero-graphic {
-    position: absolute;
-    right: 64px;
-    top: 50%;
-    transform: translateY(-50%);
-    opacity: 0.06;
-    pointer-events: none;
+  .nav-links a:hover,
+  .nav-links a[aria-current="true"] { color: var(--navy); }
+  .nav-links a[aria-current="true"]::after { transform: scaleX(1); }
+
+  .nav-toggle {
+    display: none;
+    width: 40px; height: 40px;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--navy);
+    cursor: pointer;
   }
 
-  .hero-inner {
-    position: relative;
-    z-index: 1;
-    padding: 80px 64px;
+  .nav-toggle svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 1.5; fill: none; stroke-linecap: round; }
+
+  /* ── SECTION SYSTEM ────────────────────────────────────── */
+  .section { padding: 96px 0; }
+  .section.cream     { background: var(--cream); }
+  .section.warm      { background: var(--warm-gray); }
+  .section.navy,
+  .closing           { background: var(--navy); color: var(--white); }
+
+  .sec-head {
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    margin-bottom: 56px;
+  }
+
+  .navy .sec-head,
+  .closing .sec-head { border-top-color: var(--on-navy-line); }
+
+  .section-label {
+    display: flex;
+    gap: 12px;
+    align-items: baseline;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--blue-mid);
+    padding-top: 8px;
+  }
+
+  .sec-num {
+    font-variant-numeric: tabular-nums;
+    color: var(--text-muted);
+  }
+
+  .navy .section-label,
+  .closing .section-label { color: var(--sky); }
+  .navy .sec-num,
+  .closing .sec-num { color: var(--on-navy-muted); }
+
+  .section-title {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(32px, 4vw, 44px);
+    line-height: 1.1;
+    color: var(--navy);
+  }
+
+  .navy .section-title,
+  .closing .section-title { color: var(--white); }
+
+  /* ── HERO ──────────────────────────────────────────────── */
+  .hero {
+    background: var(--cream);
+    padding: 152px 0 72px;
   }
 
   .hero-eyebrow {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    background: rgba(255,255,255,0.1);
-    border: 1px solid rgba(255,255,255,0.2);
+    border: 1px solid rgba(13,35,64,0.16);
     border-radius: 100px;
-    padding: 6px 16px;
+    padding: 4px 14px;
     font-size: 12px;
     font-weight: 500;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    margin-bottom: 40px;
-    color: rgba(255,255,255,0.85);
+    color: var(--navy);
+    margin-bottom: 32px;
   }
 
   .hero-eyebrow-dot {
@@ -150,183 +247,86 @@
     flex-shrink: 0;
   }
 
-  .hero-content {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 48px;
-  margin-bottom: 40px;
-}
-
   .hero-headline {
     font-family: var(--serif);
-    font-size: clamp(44px, 7vw, 72px);
-    line-height: 1.05;
-    letter-spacing: -0.01em;
-    color: var(--white);
-    margin-bottom: 0;
-    flex: 1.2;
+    font-weight: 400;
+    font-size: clamp(48px, 7.4vw, 96px);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    color: var(--navy);
+    margin-bottom: 48px;
   }
 
   .hero-headline em {
     font-style: italic;
-    color: rgba(255,255,255,0.7);
-    margin-bottom: 0;
+    color: var(--blue-mid);
   }
 
-  .hero-right {
-  flex: 0.8;
-  max-width: 520px;
-  padding-top: 12px;
+  /* Desktop keeps the original three-line break */
+  .hl-line { display: block; }
+
+  .hero-foot {
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+    align-items: end;
+    row-gap: 32px;
   }
 
   .hero-sub {
+    grid-column: 1 / 7;
     font-size: 18px;
-    color: rgba(255,255,255,0.65);
-    max-width: 520px;
     line-height: 1.6;
-    font-weight: 300;
-    margin-top:30px;
-    margin-bottom: 20px;
+    color: var(--text-mid);
+    max-width: 36rem;
   }
 
-  .hero-roles {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 56px;
-  }
-
-  .role-pill {
-    background: rgba(255,255,255,0.12);
-    border: 1px solid rgba(255,255,255,0.2);
-    border-radius: 8px;
-    padding: 8px 18px;
-    font-size: 13px;
-    font-weight: 500;
-    color: rgba(255,255,255,0.9);
-  }
-
-  .hero-stats {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 40px;
-    padding-top: 40px;
-    border-top: 1px solid rgba(255,255,255,0.1);
-  }
-
-  .stat-item { display: flex; flex-direction: column; }
-
-  .stat-number {
-    font-family: var(--serif);
-    font-size: 2.8rem;
-    line-height: 1;
-    color: var(--white);
-    letter-spacing: -0.02em;
-  }
-
-  .stat-label {
-    font-size: 12px;
-    color: rgba(255,255,255,0.45);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    margin-top: 6px;
-    max-width: 160px;
-    line-height: 1.4;
-  }
-
-  /* ── HERO CTAs ──────────────────────────────────────────── */
   .hero-ctas {
+    grid-column: 8 / 13;
+    justify-self: end;
     display: flex;
     gap: 12px;
     flex-wrap: wrap;
-    margin-bottom: 40px;
   }
 
-  .btn-primary {
-    display: inline-block;
-    padding: 12px 26px;
-    background: #ffffff;
-    color: #1A4A8A;
+  .btn-primary,
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+    padding: 0 24px;
     font-family: var(--sans);
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 500;
     text-decoration: none;
     border-radius: 10px;
-    transition: background 0.2s;
+    transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease), transform 120ms var(--ease);
   }
 
-  .btn-primary:hover { background: var(--sky); }
+  .btn-primary { background: var(--navy); color: var(--white); }
+  .btn-primary:hover { background: var(--blue); }
 
-  .btn-outline {
-    display: inline-block;
-    padding: 12px 26px;
-    border: 1px solid rgba(255,255,255,0.25);
-    color: rgba(255,255,255,0.8);
-    font-family: var(--sans);
-    font-size: 14px;
-    font-weight: 400;
-    text-decoration: none;
-    border-radius: 10px;
-    transition: border-color 0.2s, color 0.2s;
-  }
+  .btn-outline { border: 1px solid rgba(13,35,64,0.24); color: var(--navy); }
+  .btn-outline:hover { border-color: var(--navy); }
 
-  .btn-outline:hover { border-color: rgba(255,255,255,0.6); color: var(--white); }
+  .btn-primary:active, .btn-outline:active { transform: scale(0.98); }
 
-  /* ── SECTION COMMON ────────────────────────────────────── */
-  .section {
-    padding: 80px 0;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .section:last-of-type { border-bottom: none; }
-
-  .section-label {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--blue-mid);
-    margin-bottom: 12px;
-  }
-
-  .section-title {
-    font-family: var(--serif);
-    font-size: clamp(28px, 4vw, 42px);
-    line-height: 1.1;
-    color: var(--navy);
-    margin-bottom: 16px;
-  }
-
-  .section-subtitle {
-    font-size: 16px;
-    color: var(--text-muted);
-    max-width: 560px;
-    font-weight: 300;
-    margin-bottom: 48px;
-  }
-
-  /* ── ABOUT ─────────────────────────────────────────────── */
-  .about-grid {
-    display: grid;
-    grid-template-columns: 1fr 1.6fr;
-    gap: 60px;
-    align-items: start;
-    margin-top: 8px;
-  }
+  /* ── 01 ABOUT ──────────────────────────────────────────── */
+  .about-section { padding-top: 80px; }
 
   .about-photo-wrap {
     position: relative;
+    max-width: 280px;
+    margin-bottom: 16px;
   }
 
-  .about-photo-placeholder {
+  .about-photo-frame {
     width: 100%;
     aspect-ratio: 3/4;
     background: var(--sky-light);
+    border: 1px solid var(--border);
     border-radius: 16px;
     overflow: hidden;
-    border: 2px dashed var(--border);
-    border-radius: 16px;
   }
 
   .about-photo {
@@ -341,157 +341,620 @@
     bottom: -16px;
     right: -16px;
     background: var(--navy);
-    color: white;
+    color: var(--on-navy-mid);
     border-radius: 12px;
-    padding: 14px 18px;
+    padding: 12px 16px;
     font-size: 12px;
     text-align: center;
     line-height: 1.4;
-    box-shadow: 0 8px 24px rgba(13,35,64,0.25);
+    box-shadow: 0 8px 24px rgba(13,35,64,0.18);
   }
 
-  .about-badge strong { font-size: 22px; display: block; margin-bottom: 2px; }
+  .about-badge strong {
+    display: block;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 24px;
+    line-height: 1.1;
+    color: var(--white);
+    margin-bottom: 4px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .about-text { max-width: 44rem; }
 
   .about-text p {
     color: var(--text-mid);
     margin-bottom: 20px;
-    font-weight: 300;
-    font-size: 16px;
+    font-size: 17px;
+    line-height: 1.75;
     text-align: justify;
+    hyphens: auto;
   }
 
+  .about-text p:first-child {
+    font-size: 20px;
+    line-height: 1.6;
+    color: var(--text);
+  }
+
+  .about-text p:last-child { margin-bottom: 0; }
   .about-text p strong { color: var(--text); font-weight: 500; }
 
-  .about-highlights {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-top: 32px;
+  /* About: label above photo, photo top aligned with the heading, text directly under heading */
+  .about-layout {
+    align-items: start;
+  }
+  .about-label      { grid-row: 1; padding-top: 0; margin-bottom: 24px; }
+  .about-photo-cell { grid-row: 2 / 5; }
+  .about-rest p:first-child { font-size: 17px; line-height: 1.75; color: var(--text-mid); }
+  .about-title      { grid-row: 2; margin-bottom: 24px; }
+  .about-intro      { grid-row: 3; margin-bottom: 20px; }
+  .about-rest       { grid-row: 4; }
+  .about-photo-cell .about-photo-wrap { margin-bottom: 0; }
+
+  .impact-sub { display: block; color: var(--on-navy-muted); }
+
+  /* ── 02 EXPERIENCE (navy) ──────────────────────────────── */
+  .job { row-gap: 8px; }
+
+  .job-rail {
+    padding-top: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
   }
 
-  .highlight-item {
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 16px 18px;
-    border-left: 3px solid var(--blue-mid);
-  }
-
-  .highlight-item .label {
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--text-muted);
-    margin-bottom: 4px;
-    font-weight: 500;
-  }
-
-  .highlight-item .value {
+  .job-date {
     font-size: 13px;
     font-weight: 500;
-    color: var(--navy);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--on-navy-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .job.current .job-date { color: var(--sky); }
+
+  .job-type {
+    font-size: 14px;
+    color: var(--on-navy-mid);
+  }
+
+  .job-main {
+    position: relative;
+    padding: 0 0 48px 40px;
+    border-left: 1px solid var(--on-navy-line);
+  }
+
+  .job:last-child .job-main { padding-bottom: 0; }
+
+  .timeline-dot {
+    position: absolute;
+    left: -6px;
+    top: 10px;
+    width: 11px; height: 11px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255,255,255,0.5);
+    background: var(--navy);
+  }
+
+  .timeline-dot.current {
+    left: -7px;
+    width: 13px; height: 13px;
+    border: none;
+    background: var(--sky);
+    box-shadow: 0 0 0 4px rgba(74,144,217,0.22);
+  }
+
+  .job-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 16px;
+    margin-bottom: 4px;
+  }
+
+  .timeline-company {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 26px;
+    line-height: 1.25;
+    color: var(--white);
+  }
+
+  .current-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--sky);
+    white-space: nowrap;
+  }
+
+  .current-label::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--sky);
+  }
+
+  .timeline-role-line {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--on-navy-mid);
+    margin-bottom: 16px;
+  }
+
+  .job-overview {
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--on-navy);
+    max-width: 46rem;
+    margin-bottom: 20px;
+  }
+
+  .timeline-impact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 40px;
+    margin-bottom: 24px;
+  }
+
+  .impact-stat {
+    font-size: 13px;
+    color: var(--on-navy-muted);
     line-height: 1.4;
   }
 
-  /* ── SKILLS / COMPETENCIES ─────────────────────────────── */
-  .competencies-bg { background: var(--navy); }
-  .competencies-bg .section-title { color: white; }
-  .competencies-bg .section-subtitle { color: rgba(255,255,255,0.5); }
-  .competencies-bg .section-label { color: var(--sky); }
+  .impact-stat strong {
+    display: block;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 28px;
+    line-height: 1.1;
+    color: var(--white);
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 4px;
+  }
 
+  .exp-points {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 46rem;
+  }
+
+  .exp-points li {
+    font-size: 15px;
+    color: var(--on-navy-mid);
+    line-height: 1.65;
+    padding-left: 20px;
+    position: relative;
+  }
+
+  .exp-points li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 12px;
+    width: 8px; height: 1px;
+    background: var(--sky);
+  }
+
+  /* Expanded content */
+  .xp-body {
+    display: grid;
+    gap: 28px;
+    padding: 8px 0 12px;
+  }
+
+  .xp-label {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--sky);
+    margin-bottom: 12px;
+  }
+
+  .xp-projects {
+    list-style: none;
+    border-top: 1px solid var(--on-navy-line);
+    max-width: 46rem;
+  }
+
+  .xp-projects li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: baseline;
+    gap: 8px 24px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--on-navy-line);
+  }
+
+  .xp-project-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--white);
+  }
+
+  .xp-status {
+    font-size: 12px;
+    color: var(--on-navy-mid);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 6px;
+    padding: 1px 8px;
+    white-space: nowrap;
+  }
+
+  .xp-link {
+    font-size: 14px;
+    color: var(--sky);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 150ms var(--ease);
+  }
+
+  .xp-link:hover { color: var(--white); text-decoration: underline; text-underline-offset: 3px; }
+
+  /* Mekari strengths */
+  .strengths {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--on-navy-line);
+  }
+
+  .strength { padding: 20px 32px 0 0; }
+
+  .strength + .strength {
+    padding-left: 32px;
+    padding-right: 0;
+    border-left: 1px solid var(--on-navy-line);
+  }
+
+  .strength h4,
+  .xp-block h4 {
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+
+  .strength .exp-points li { font-size: 14px; }
+
+  .strength-sub {
+    font-size: 13px;
+    color: var(--on-navy-muted);
+    margin: 16px 0 8px;
+  }
+
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+  }
+
+  .tag-list li {
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--on-navy);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 6px;
+    padding: 4px 8px;
+  }
+
+  .xp-block {
+    padding-top: 20px;
+    border-top: 1px solid var(--on-navy-line);
+  }
+
+  .strength-intro {
+    font-size: 14px;
+    color: var(--on-navy-mid);
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+
+  .domain-groups {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .domain-group h5 {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--on-navy);
+    margin-bottom: 8px;
+  }
+
+  .xp-block .exp-points { max-width: none; }
+
+  /* ── EXPAND / COLLAPSE (shared) ────────────────────────── */
+  .x-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 0;
+    background: none;
+    border: none;
+    border-top: 1px solid var(--border);
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--navy);
+    text-align: left;
+    cursor: pointer;
+    transition: color 150ms var(--ease);
+  }
+
+  .x-toggle:hover { color: var(--blue-mid); }
+
+  .on-navy .x-toggle { border-top-color: var(--on-navy-line); color: var(--on-navy); }
+  .on-navy .x-toggle:hover { color: var(--sky); }
+  .on-navy button:focus-visible { outline-color: var(--sky); }
+
+  .x-icon {
+    position: relative;
+    width: 14px; height: 14px;
+    flex-shrink: 0;
+    transition: transform 200ms var(--ease);
+  }
+
+  .x-icon::before,
+  .x-icon::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0;
+    top: 50%;
+    height: 1.5px;
+    margin-top: -0.75px;
+    background: currentColor;
+  }
+
+  .x-icon::after { transform: rotate(90deg); }
+  .x-toggle[aria-expanded="true"] .x-icon { transform: rotate(45deg); }
+
+  .collapse {
+    display: grid;
+    grid-template-rows: 1fr;
+    transition: grid-template-rows 220ms var(--ease);
+  }
+
+  .collapse-inner { min-height: 0; overflow: hidden; }
+  .js .collapse:not(.is-open) { grid-template-rows: 0fr; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .collapse, .x-icon { transition: none; }
+  }
+
+  @media print {
+    .collapse { grid-template-rows: 1fr !important; }
+    .collapse-inner[hidden] { display: block !important; content-visibility: visible !important; }
+    .x-toggle, nav, .skip-link { display: none !important; }
+  }
+
+  /* ── 03 CASE STUDIES ───────────────────────────────────── */
+  .role-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    list-style: none;
+    margin-top: 20px;
+    font-size: 13px;
+    color: var(--text-mid);
+  }
+
+  .role-legend li { display: inline-flex; align-items: center; gap: 8px; }
+
+  .role-badge,
+  .contrib-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    border-radius: 4px;
+    height: 20px;
+    min-width: 28px;
+    padding: 0 6px;
+    flex-shrink: 0;
+  }
+
+  .role-badge.ba, .contrib-icon.ba { background: var(--sky-light);   color: var(--blue);      box-shadow: inset 0 0 0 1px rgba(37,99,196,0.20); }
+  .role-badge.sa, .contrib-icon.sa { background: var(--teal-light);  color: var(--teal);      box-shadow: inset 0 0 0 1px rgba(26,122,110,0.20); }
+  .role-badge.pm, .contrib-icon.pm { background: var(--amber-light); color: var(--amber-ink); box-shadow: inset 0 0 0 1px rgba(196,122,26,0.24); }
+
+  .project-card {
+    padding: 48px 0;
+    border-top: 1px solid var(--border);
+    row-gap: 24px;
+  }
+
+  .project-card:last-child { padding-bottom: 0; }
+
+  .project-index {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .project-num {
+    font-family: var(--serif);
+    font-size: 48px;
+    line-height: 1;
+    color: var(--blue-mid);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .project-role-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .project-tag {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+
+  .project-title {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 32px;
+    line-height: 1.15;
+    color: var(--navy);
+    margin-bottom: 12px;
+  }
+
+  .project-scope {
+    font-size: 18px;
+    line-height: 1.55;
+    color: var(--text-mid);
+    max-width: 44rem;
+    margin-bottom: 32px;
+  }
+
+  .project-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+  }
+
+  .project-col-title {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--navy);
+    margin-bottom: 12px;
+  }
+
+  .project-col-title.spaced { margin-top: 24px; }
+
+  .project-desc {
+    font-size: 16px;
+    color: var(--text-mid);
+    line-height: 1.75;
+    margin-bottom: 20px;
+  }
+
+  .project-col.panel {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+  }
+
+  .project-skill-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .project-skill-chip {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 2px 10px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-mid);
+  }
+
+  .contrib-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .contrib-list li {
+    display: flex;
+    gap: 12px;
+    font-size: 14px;
+    color: var(--text-mid);
+    line-height: 1.5;
+  }
+
+  .contrib-list .contrib-icon { margin-top: 1px; }
+
+  .project-detail-value {
+    font-size: 14px;
+    color: var(--text-mid);
+    line-height: 1.6;
+  }
+
+  /* ── 04 SKILLS ─────────────────────────────────────────── */
   .comp-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2px;
-    background: rgba(255,255,255,0.07);
-    border-radius: 16px;
-    overflow: hidden;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--border);
+    border-left: 1px solid var(--border);
   }
 
   .comp-card {
-    background: rgba(255,255,255,0.04);
-    padding: 32px 28px;
-    transition: background 0.2s;
+    padding: 28px 24px;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    transition: background-color 150ms var(--ease);
   }
 
-  .comp-card:hover { background: rgba(255,255,255,0.08); }
+  .comp-card:hover { background: var(--white); }
 
   .comp-icon {
-    width: 40px;
-    height: 40px;
-    border-radius: 10px;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
     display: flex;
     align-items: center;
     justify-content: center;
     margin-bottom: 20px;
-    font-size: 18px;
   }
 
-  .comp-icon.blue  { background: rgba(37,99,196,0.3); }
-  .comp-icon.teal  { background: rgba(26,122,110,0.3); }
-  .comp-icon.amber { background: rgba(196,122,26,0.3); }
+  .comp-icon.blue  { background: var(--sky-light);   color: var(--blue); }
+  .comp-icon.teal  { background: var(--teal-light);  color: var(--teal); }
+  .comp-icon.amber { background: var(--amber-light); color: var(--amber-ink); }
 
   .comp-icon svg {
     width: 18px; height: 18px;
-    stroke: rgba(255,255,255,0.8);
+    stroke: currentColor;
     fill: none;
-    stroke-width: 1.75;
+    stroke-width: 1.5;
     stroke-linecap: round;
     stroke-linejoin: round;
   }
 
   .comp-card h3 {
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    margin-bottom: 6px;
-    color: white;
-  }
-
-  .comp-role-tag {
-    display: inline-block;
-    font-size: 10px;
-    padding: 3px 10px;
-    border-radius: 100px;
-    margin-bottom: 16px;
+    font-size: 16px;
     font-weight: 500;
-    letter-spacing: 0.05em;
-  }
-
-  .comp-role-tag.ba { background: rgba(37,99,196,0.25); color: #7EB3F5; }
-  .comp-role-tag.sa { background: rgba(26,122,110,0.25); color: #6ECFBF; }
-  .comp-role-tag.pm { background: rgba(196,122,26,0.25); color: #F5CC7E; }
-
-  .comp-skills {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .comp-skills li {
-    font-size: 13px;
-    color: rgba(255,255,255,0.65);
-    display: flex;
-    align-items: baseline;
-    gap: 8px;
-  }
-
-  .comp-skills li::before {
-    content: '';
-    width: 4px; height: 4px;
-    border-radius: 50%;
-    background: rgba(255,255,255,0.3);
-    flex-shrink: 0;
-    margin-top: 5px;
+    line-height: 1.4;
+    margin-bottom: 8px;
+    color: var(--navy);
   }
 
   .comp-card-desc {
-    font-size: 13px;
-    color: rgba(255,255,255,0.6);
+    font-size: 14px;
+    color: var(--text-mid);
     line-height: 1.65;
-    font-weight: 300;
     margin-bottom: 16px;
   }
 
@@ -502,653 +965,378 @@
   }
 
   .comp-skill-tag {
-    font-size: 11px;
-    font-weight: 500;
-    background: rgba(255,255,255,0.08);
-    border: 1px solid rgba(255,255,255,0.14);
-    color: rgba(255,255,255,0.75);
-    padding: 3px 10px;
-    border-radius: 6px;
-    letter-spacing: 0.02em;
-  }
-
-  .project-detail-value {
-    font-size: 13px;
-    color: var(--text-mid);
-    line-height: 1.6;
-    font-weight: 300;
-    margin-bottom: 4px;
-  }
-
-  .tools-row {
-    margin-top: 32px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    align-items: center;
-  }
-
-  .tools-row-label {
-    font-size: 11px;
-    color: rgba(255,255,255,0.3);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    font-weight: 600;
-    margin-right: 8px;
-  }
-
-  .tool-chip-dark {
-    background: rgba(255,255,255,0.08);
-    border: 1px solid rgba(255,255,255,0.12);
-    border-radius: 8px;
-    padding: 6px 14px;
     font-size: 12px;
-    color: rgba(255,255,255,0.65);
-  }
-
-  /* ── EXPERIENCE TIMELINE ───────────────────────────────── */
-  .timeline {
-    position: relative;
-    padding-left: 32px;
-    margin-top: 4px;
-  }
-
-  .timeline::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 10px;
-    bottom: 10px;
-    width: 1px;
-    background: linear-gradient(to bottom, var(--blue-mid), var(--border));
-  }
-
-  .timeline-item {
-    position: relative;
-    margin-bottom: 48px;
-  }
-
-  .timeline-item:last-child { margin-bottom: 0; }
-
-  .timeline-dot {
-    position: absolute;
-    left: -38px;
-    top: 10px;
-    width: 12px; height: 12px;
-    border-radius: 50%;
-    border: 2px solid var(--blue-mid);
-    background: var(--cream);
-  }
-
-  .timeline-dot.current {
-    background: var(--blue-mid);
-    box-shadow: 0 0 0 4px rgba(37,99,196,0.15);
-  }
-
-  .timeline-period {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--blue-mid);
-    margin-bottom: 6px;
-  }
-
-  .timeline-company {
-    font-family: var(--serif);
-    font-size: 22px;
-    color: var(--navy);
-    margin-bottom: 4px;
-  }
-
-  .timeline-role-line {
-    font-size: 14px;
     font-weight: 500;
-    color: var(--text-muted);
-    margin-bottom: 12px;
-  }
-
-  .exp-role-tag {
-    display: inline-block;
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    padding: 3px 10px;
-    border-radius: 100px;
-    margin-bottom: 12px;
-  }
-
-  .exp-role-tag.fulltime { background: var(--sky-light); color: var(--blue); border: 1px solid rgba(37,99,196,0.2); }
-  .exp-role-tag.internship { background: var(--teal-light); color: var(--teal); border: 1px solid rgba(26,122,110,0.2); }
-  .exp-role-tag.leadership { background: var(--amber-light); color: var(--amber); border: 1px solid rgba(196,122,26,0.2); }
-
-  .timeline-impact {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 16px;
-  }
-
-  .impact-stat {
-    background: var(--sky-light);
-    border: 1px solid rgba(37,99,196,0.15);
-    border-radius: 8px;
-    padding: 8px 14px;
-    font-size: 12px;
-    color: var(--blue);
-  }
-
-  .impact-stat strong {
-    font-size: 16px;
-    font-weight: 600;
-    display: block;
-    color: var(--navy);
-    margin-bottom: 1px;
-  }
-
-  .exp-points {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    margin-top: 4px;
-  }
-
-  .exp-points li {
-    font-size: 14px;
-    color: var(--text-muted);
-    font-weight: 300;
-    line-height: 1.65;
-    padding-left: 16px;
-    position: relative;
-  }
-
-  .exp-points li::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 10px;
-    width: 5px; height: 1px;
-    background: var(--blue-mid);
-  }
-
-  /* ── PROJECTS ──────────────────────────────────────────── */
-  .project-card {
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    overflow: hidden;
-    margin-bottom: 32px;
-  }
-
-  .project-header {
-    padding: 36px 40px 28px;
-    border-bottom: 1px solid var(--border);
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 24px;
-    align-items: start;
-  }
-
-  .project-tag {
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    padding: 5px 12px;
-    border-radius: 100px;
-    margin-bottom: 12px;
-    border: 0.4px solid #0D2340;
-    color: #0D2340; 
-    display: inline-block;
-  }
-
-  .project-title {
-    font-family: var(--serif);
-    font-size: 26px;
-    color: var(--navy);
-    margin-bottom: 8px;
-    line-height: 1.2;
-  }
-
-  .project-scope {
-    font-size: 13px;
-    color: var(--text-muted);
-    font-weight: 300;
-  }
-
-  .project-role-badges {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    align-items: flex-end;
-  }
-
-  .role-badge {
-    font-size: 11px;
-    padding: 4px 12px;
-    border-radius: 100px;
-    font-weight: 500;
-    white-space: nowrap;
-  }
-
-  .role-badge.ba { background: var(--sky-light); color: var(--blue); border: 1px solid rgba(37,99,196,0.2); }
-  .role-badge.sa { background: var(--teal-light); color: var(--teal); border: 1px solid rgba(26,122,110,0.2); }
-  .role-badge.pm { background: var(--amber-light); color: var(--amber); border: 1px solid rgba(196,122,26,0.2); }
-
-  .project-body {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .project-col { padding: 32px 40px; }
-
-  .project-col + .project-col { border-left: 1px solid var(--border); }
-
-  .project-col-title {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-  }
-
-  .project-desc {
-    font-size: 14px;
-    color: var(--text-mid);
-    font-weight: 300;
-    line-height: 1.7;
-    margin-bottom: 20px;
-  }
-
-  .project-skill-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-
-  .project-skill-chip {
     background: var(--warm-gray);
     border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 4px 10px;
-    font-size: 11px;
-    font-weight: 500;
     color: var(--text-mid);
-  }
-
-  .contrib-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .contrib-list li {
-    display: flex;
-    gap: 12px;
-    font-size: 13px;
-    color: var(--text-mid);
-    line-height: 1.5;
-  }
-
-  .contrib-icon {
-    width: 22px; height: 22px;
+    padding: 2px 8px;
     border-radius: 6px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 11px;
-    flex-shrink: 0;
-    margin-top: 1px;
-    font-weight: 600;
   }
 
-  .contrib-icon.ba { background: var(--sky-light); color: var(--blue); }
-  .contrib-icon.sa { background: var(--teal-light); color: var(--teal); }
-  .contrib-icon.pm { background: var(--amber-light); color: var(--amber); }
+  /* ── 05 TOOLS ──────────────────────────────────────────── */
+  .tools-section { padding-top: 96px; }
 
-
-  /* ── TOOLS ─────────────────────────────────────────────── */
   .tools-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-    gap: 12px;
-    margin-top: 12px;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    border-top: 1px solid var(--border);
+    border-left: 1px solid var(--border);
   }
 
   .tool-item {
     padding: 16px;
-    background: var(--white);
-    border-radius: 10px;
-    border: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
     display: flex;
     flex-direction: column;
     gap: 4px;
-    transition: border-color 0.2s, box-shadow 0.2s;
+    transition: background-color 150ms var(--ease);
   }
 
-  .tool-item:hover {
-    border-color: var(--sky);
-    box-shadow: 0 2px 12px rgba(74,144,217,0.12);
-  }
+  .tool-item:hover { background: var(--white); }
 
   .tool-name {
-    font-size: 13.5px;
+    font-size: 15px;
     font-weight: 500;
     color: var(--navy);
   }
 
   .tool-category {
-    font-size: 11px;
+    font-size: 13px;
     color: var(--text-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.07em;
+    line-height: 1.4;
   }
 
-  /* ── CONTACT / CLOSING ─────────────────────────────────── */
-  .closing {
-    background: var(--navy);
-    color: white;
-    padding: 80px 0;
-    text-align: center;
-  }
-
-  .closing .section-label { color: var(--sky); margin-bottom: 16px; }
-  .closing .section-title { color: white; margin-bottom: 16px; }
-
-  .closing-body {
-    color: rgba(255,255,255,0.5);
-    max-width: 480px;
-    margin: 0 auto 40px;
-    font-weight: 300;
-    font-size: 16px;
-    line-height: 1.7;
-  }
+  /* ── 06 CONTACT ────────────────────────────────────────── */
+  .closing { padding: 96px 0 80px; }
 
   .contact-links {
     display: flex;
-    justify-content: center;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 12px;
-    margin-top: 20px;
-    margin-bottom: 20px;
+    margin-bottom: 24px;
   }
 
   .contact-link {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    background: rgba(255,255,255,0.08);
-    border: 1px solid rgba(255,255,255,0.15);
+    gap: 12px;
+    height: 48px;
+    padding: 0 20px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.18);
     border-radius: 10px;
-    padding: 12px 22px;
-    font-size: 14px;
-    color: rgba(255,255,255,0.8);
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--on-navy);
     text-decoration: none;
-    font-weight: 400;
-    transition: all 0.2s;
+    transition: background-color 150ms var(--ease), border-color 150ms var(--ease);
   }
 
   .contact-link:hover {
-    background: rgba(255,255,255,0.15);
-    color: white;
+    background: rgba(255,255,255,0.12);
+    border-color: rgba(255,255,255,0.4);
+  }
+
+  .contact-glyph {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px; height: 24px;
+    border-radius: 6px;
+    background: rgba(74,144,217,0.18);
+    color: var(--ba-on-navy);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
   }
 
   .closing-note {
-    font-size: 12px;
-    color: rgba(255,255,255,0.25);
-  }
-
-  .contact-detail-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 20px;
-    max-width: 700px;
-    margin: 0 auto 40px;
-    text-align: left;
-  }
-
-  .contact-detail-item { display: flex; flex-direction: column; gap: 3px; }
-
-  .contact-detail-label {
-    font-size: 10px;
-    color: rgba(255,255,255,0.35);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-  }
-
-  .contact-detail-value {
+    margin-top: 56px;
+    text-align: center;
     font-size: 14px;
-    color: rgba(255,255,255,0.85);
-    text-decoration: none;
-    transition: color 0.2s;
+    color: var(--on-navy-muted);
   }
-
-  .contact-detail-value:hover { color: var(--sky); }
 
   /* ── FOOTER ────────────────────────────────────────────── */
   footer {
     background: var(--navy);
-    padding: 20px 40px;
+    border-top: 1px solid var(--on-navy-line);
+  }
+
+  .footer-inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: 20px;
+    padding-bottom: 20px;
   }
 
   footer p {
+    font-size: 13px;
+    color: var(--on-navy-muted);
+  }
+
+  /* Case study header extras */
+  .project-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    margin-bottom: 8px;
+  }
+
+  .project-meta .project-tag { margin-bottom: 0; }
+
+  .status-marker {
     font-size: 12px;
-    color: rgba(255,255,255,0.25);
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--navy);
+    background: var(--white);
+    border: 1px solid rgba(13,35,64,0.2);
+    border-radius: 6px;
+    padding: 1px 8px;
+    white-space: nowrap;
   }
 
-  /* ── RESPONSIVE ────────────────────────────────────────── */
-  @media (max-width: 900px) {
-    nav { padding: 0 24px; }
-    .nav-links { gap: 1.25rem; }
-    .hero-inner { padding: 60px 24px; }
-    .hero-graphic { display: none; }
-    .hero-content {
-      flex-direction: column;
-      gap: 24px;
-      margin-bottom: 30px;
-    }
-
-    .hero-headline {
-      margin-bottom: 0;
-    }
-
-    .hero-sub {
-      max-width: 520px;
-      padding-top: 0;
-      margin-bottom: 0;
-    }
-
-    .hero-right {
-    max-width: 520px;
-    padding-top: 0;
-  }
-    .hero-ctas {
-    gap: 10px;
-    margin-top: 25px;
-    margin-bottom: 32px;
-  }
-
-  .btn-primary,
-  .btn-outline {
-    padding: 12px 22px;
-  }
-
-    .wrap { padding: 0 24px; }
-    .section { padding: 60px 0; }
-
-  .about-grid {
-    grid-template-columns: 1fr;
-    gap: 32px;
-  }
-
-  .about-photo-wrap {
-    max-width: 180px;
-    margin: 0 auto;
-  }
-
-  .about-badge {
-    right: -8px;
-    bottom: -12px;
-    font-size: 11px;
-    padding: 10px 12px;
-  }
-
-  .about-badge strong {
-    font-size: 18px;
-  }
-
-    .comp-grid { grid-template-columns: 1fr; gap: 2px; }
-
-    .timeline { padding-left: 24px; }
-    .timeline-dot { left: -30px; }
-
-    .project-header { grid-template-columns: 1fr; }
-    .project-role-badges { align-items: flex-start; flex-direction: row; flex-wrap: wrap; }
-    .project-body { grid-template-columns: 1fr; }
-    .project-col + .project-col { border-left: none; border-top: 1px solid var(--border); }
-
-    .project-tag {
-    font-size: 9px;
-  }
-
-    .about-highlights { grid-template-columns: 1fr; }
-
-    .hero-stats { gap: 24px; }
-
-    footer { flex-direction: column; gap: 6px; text-align: center; padding: 20px 24px; }
-  }
-
-  @media (max-width: 600px) {
-    .hero-headline { font-size: 2.5rem; }
-    .tools-grid { grid-template-columns: 1fr 1fr; }
-    .contact-detail-grid { grid-template-columns: 1fr 1fr; }
-    nav .nav-links { display: none; }
-      .hero-ctas {
+  .project-card .project-scope { margin-bottom: 24px; }
+  .project-card .project-body { padding: 24px 0 8px; }
+  .workflow-steps {
+    list-style: none;
+    display: flex;
     flex-direction: column;
-    width: 100%;
-    gap: 10px;
-    margin-bottom: 32px;
+    border-top: 1px solid var(--border);
   }
 
-    .about-photo-wrap {
-    max-width: 150px;
+  .workflow-steps li {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 12px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
   }
 
-  .about-badge {
-    right: -10px;
-    bottom: -10px;
-    font-size: 10px;
-    padding: 8px 10px;
+  .step-num {
+    font-family: var(--serif);
+    font-size: 22px;
+    line-height: 1.1;
+    color: var(--blue-mid);
+    font-variant-numeric: tabular-nums;
   }
 
-  .about-badge strong {
-    font-size: 16px;
+  .workflow-steps strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--navy);
+    margin-bottom: 4px;
   }
 
-      .project-tag {
-    font-size: 7px;
+  .workflow-steps p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-mid);
   }
 
-  .btn-primary,
-  .btn-outline {
-    width: 100%;
-    text-align: center;
+
+  /* ── RESPONSIVE: laptop ────────────────────────────────── */
+  @media (max-width: 1180px) {
+    .tools-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   }
+
+  /* ── RESPONSIVE: tablet ────────────────────────────────── */
+  @media (max-width: 900px) {
+    .wrap { padding: 0 32px; }
+    .section { padding: 72px 0; }
+    .hero { padding: 128px 0 72px; }
+    .section.tools-section { padding-top: 72px; }
+    .section.about-section { padding-top: 64px; }
+
+    .rail, .content { grid-column: 1 / -1; }
+
+    .sec-head { margin-bottom: 40px; row-gap: 12px; }
+    .section-label { padding-top: 0; }
+
+    .hero-sub, .hero-ctas { grid-column: 1 / -1; justify-self: start; }
+
+    .about-photo-wrap { max-width: 240px; }
+    .about-label { margin-bottom: 12px; }
+    .about-title { margin-bottom: 20px; }
+    .about-photo-cell { grid-row: 4; margin: 8px 0 36px; }
+    .about-rest { grid-row: 5; }
+
+    /* Timeline: dates and type move above the company, line stays on the left */
+    .job { position: relative; padding-left: 32px; border-left: 1px solid var(--on-navy-line); row-gap: 4px; }
+    .job-rail { padding-top: 0; flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+    .job-main { padding: 0 0 48px 0; border-left: none; position: static; }
+    .timeline-dot { left: -6px; top: 6px; }
+    .timeline-dot.current { left: -7px; }
+
+    .project-index { flex-direction: row; align-items: center; justify-content: space-between; }
+    .project-num { font-size: 40px; }
+    .project-body { grid-template-columns: 1fr; gap: 24px; }
+
+    .comp-grid { grid-template-columns: 1fr 1fr; }
+    .tools-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  /* ── RESPONSIVE: mobile ────────────────────────────────── */
+  @media (max-width: 640px) {
+    .wrap { padding: 0 20px; }
+    .section { padding: 56px 0; }
+    .section.tools-section { padding-top: 56px; }
+    .section.about-section { padding-top: 48px; }
+    .closing { padding: 56px 0; }
+    .hero { padding: 112px 0 56px; }
+
+    .nav-toggle { display: inline-flex; }
+    .nav-links {
+      display: none;
+      position: absolute;
+      top: 64px; left: 0; right: 0;
+      flex-direction: column;
+      gap: 0;
+      padding: 8px 20px 16px;
+      background: var(--cream);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-links.open { display: flex; }
+    .nav-links a { display: flex; align-items: center; height: 44px; font-size: 16px; }
+    .nav-links a::after { display: none; }
+    .nav-links a[aria-current="true"] { color: var(--blue-mid); }
+
+    .hero-eyebrow { margin-bottom: 24px; }
+    /* Size scales with the screen so "How I Turn Business" always fits on one line */
+    .hero-headline { font-size: clamp(30px, calc((100vw - 40px) / 8.8), 52px); line-height: 1.05; margin-bottom: 32px; }
+    .hero-foot { padding-top: 24px; }
+    .hero-sub { font-size: 17px; }
+    .hero-ctas { flex-direction: column; width: 100%; }
+    .btn-primary, .btn-outline { width: 100%; }
+
+    .sec-head { margin-bottom: 32px; }
+
+    .about-photo-wrap { max-width: 200px; }
+    /* Narrow columns open wide gaps when justified, so phones use left alignment */
+    .about-text p { font-size: 16px; text-align: left; }
+    .about-text p:first-child { font-size: 18px; }
+    .about-rest p:first-child { font-size: 16px; }
+
+    .job { padding-left: 24px; }
+    .timeline-company { font-size: 22px; }
+    .job-overview { font-size: 15px; }
+    /* Keep each company's stats on one row */
+    .timeline-impact { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .impact-stat strong { font-size: 24px; }
+    .strengths { grid-template-columns: 1fr; }
+    .strength,
+    .strength + .strength { padding: 20px 0 0; border-left: none; }
+    .strength + .strength { border-top: 1px solid var(--on-navy-line); margin-top: 20px; }
+    .domain-groups { grid-template-columns: 1fr; gap: 16px; }
+    .xp-projects li { grid-template-columns: auto 1fr; }
+    .xp-project-title { grid-column: 1 / -1; }
+    .xp-link { justify-self: end; }
+
+    .project-card { padding: 40px 0; }
+    .project-title { font-size: 26px; }
+    .project-card .project-scope { font-size: 16px; margin-bottom: 20px; }
+    .project-col.panel { padding: 20px; }
+
+    .comp-grid { grid-template-columns: 1fr; }
+    .comp-card { padding: 24px 20px; }
+    .tools-grid { grid-template-columns: 1fr 1fr; }
+
+    .contact-links { flex-direction: column; }
+    .contact-link { width: 100%; }
+
+    .footer-inner { flex-direction: column; gap: 4px; text-align: center; }
   }
 </style>
 </head>
 <body>
 
+<a class="skip-link" href="#about">Skip to content</a>
+
 <!-- NAV -->
-<nav>
-  <a href="#home" class="nav-logo">Shintyadhita Putri</a>
-  <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#experience">Experience</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
+<nav aria-label="Primary">
+  <div class="wrap nav-inner">
+    <a href="#home" class="nav-logo">Shintyadhita Putri</a>
+    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
 </nav>
 
-<!-- HERO -->
-<section class="hero" id="home">
-  <svg class="hero-graphic" width="420" height="420" viewBox="0 0 420 420" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <circle cx="210" cy="210" r="200" stroke="white" stroke-width="0.5"/>
-    <circle cx="210" cy="210" r="140" stroke="white" stroke-width="0.5"/>
-    <circle cx="210" cy="210" r="80"  stroke="white" stroke-width="0.5"/>
-    <line x1="10"  y1="210" x2="410" y2="210" stroke="white" stroke-width="0.5"/>
-    <line x1="210" y1="10"  x2="210" y2="410" stroke="white" stroke-width="0.5"/>
-    <line x1="68"  y1="68"  x2="352" y2="352" stroke="white" stroke-width="0.5"/>
-    <line x1="352" y1="68"  x2="68"  y2="352" stroke="white" stroke-width="0.5"/>
-  </svg>
+<main>
 
-  <div class="hero-inner">
+<!-- HERO -->
+<header class="hero" id="home">
+  <div class="wrap">
     <div class="hero-eyebrow">
       <div class="hero-eyebrow-dot"></div>
       Portfolio
     </div>
 
-    <div class="hero-content">
-      <h1 class="hero-headline">
-        How I Turning Business<br/>Needs into<br/><em>Working Systems</em>
-      </h1>
+    <h1 class="hero-headline">
+      <span class="hl-line">How I Turn Business</span> <span class="hl-line">Needs into</span> <em class="hl-line">Working Systems</em>
+    </h1>
 
-      <div class="hero-right">
-        <p class="hero-sub">
-          I bridge the gap between what the business needs and what the system actually delivers through structured requirements, clear documentation, and end-to-end project coordination.
-        </p>
+    <div class="index-grid hero-foot">
+      <p class="hero-sub">
+        I bridge the gap between what the business needs and what the system actually delivers through structured requirements, clear documentation, and end-to-end project coordination.
+      </p>
 
-        <div class="hero-ctas">
-          <a href="#projects" class="btn-primary" style="background-color: #ffffff; color: #1A4A8A;">
-            View Case Studies
-          </a>
-          <a href="#contact" class="btn-outline">Let's Connect</a>
-        </div>
+      <div class="hero-ctas">
+        <a href="#projects" class="btn-primary">View Case Studies</a>
+        <a href="#contact" class="btn-outline">Let's Connect</a>
       </div>
     </div>
-    
-      <div class="hero-stats">
-      </div>
   </div>
-</section>
+</header>
 
 
-<!-- ABOUT -->
-<section class="section" id="about">
+<!-- 01 ABOUT -->
+<section class="section warm about-section" id="about" aria-labelledby="about-title">
   <div class="wrap">
-    <div class="section-label">About</div>
-    <h2 class="section-title">Hello, <br>I'm Shintyadhita Putri</h2>
+    <div class="index-grid about-layout">
+      <div class="rail section-label about-label"><span class="sec-num">01</span>About</div>
 
-      <div class="about-grid">
+      <div class="rail about-photo-cell">
         <div class="about-photo-wrap">
-          <div class="about-photo-placeholder">
-            <img src="img/portfolio_photo.jpg" alt="Portfolio photo" class="about-photo" />
+          <div class="about-photo-frame">
+            <img src="img/portfolio_photo.JPG" alt="Portfolio photo" class="about-photo" />
           </div>
           <div class="about-badge">
             <strong>3.94</strong>
             GPA · Informatics<br>UPN Veteran Jatim
           </div>
         </div>
+      </div>
 
-      <div class="about-text">
+      <h2 class="content section-title about-title" id="about-title">Hello, <br>I'm Shintyadhita Putri</h2>
+
+      <div class="content about-text about-intro">
         <p>
-          an <strong>IT Business Analyst</strong> based in Indonesia, with a background shaped by both <strong>technical practice and academic research</strong>.
+          a <strong>System Analyst</strong> based in Indonesia, with a background shaped by both <strong>technical practice and academic research</strong>.
         </p>
+      </div>
 
+      <div class="content about-text about-rest">
         <p>
           I started from an Informatics background, completed <strong>Bangkit Academy’s Mobile Development program</strong>, led a team that won <strong>3rd place in a web programming competition</strong>, and contributed to <strong>four academic publications in machine learning and image processing</strong>. These experiences help me understand systems beyond the surface: how they are built, how data moves, and how solutions should be tested before reaching users.
         </p>
 
         <p>
-          In my current role, I work across <strong>requirement gathering, workflow design, BRD &amp; FSD documentation, API &amp; data mapping, UAT coordination, SQL-based validation, and go-live support</strong>. I often sit between <strong>business users, developers, and project stakeholders</strong> to make requirements clear, testable, and aligned with real operational needs.
+          In my current role, I work across <strong>requirement gathering and analysis, BRD &amp; FSD documentation, change requests and impact analysis, system flow design using BPMN 2.0, integration requirements and data mapping, and development review and go-live support</strong>. I often sit between <strong>business users, developers, and project stakeholders</strong> to make requirements clear, testable, and aligned with real operational needs.
         </p>
       </div>
     </div>
@@ -1156,494 +1344,989 @@
 </section>
 
 
-<!-- SKILLS / CORE COMPETENCIES -->
-<section class="section competencies-bg" id="skills">
+<!-- 02 EXPERIENCE -->
+<section class="section navy on-navy" id="experience" aria-labelledby="experience-title">
   <div class="wrap">
-    <div class="section-label">Core Competencies</div>
-    <h2 class="section-title">What I Bring to the Table</h2>
-
-    <div class="comp-grid">
-
-      <div class="comp-card">
-        <div class="comp-icon blue">
-          <svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="2"/><path d="M9 12h6M9 16h4"/></svg>
-        </div>
-        <h3>Requirements &amp; Documentation</h3>
-        <p class="comp-card-desc">Gathering and structuring user needs into formal documents that can be understood by both users and developers.</p>
-        <div class="comp-skill-tags">
-          <span class="comp-skill-tag">Figma</span>
-          <span class="comp-skill-tag">BRD</span>
-          <span class="comp-skill-tag">FSD</span>
-          <span class="comp-skill-tag">Requirement Gathering</span>
-        </div>
-      </div>
-
-      <div class="comp-card">
-        <div class="comp-icon teal">
-          <svg viewBox="0 0 24 24"><path d="M3 3h18v18H3z" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
-        </div>
-        <h3>Business Process Design</h3>
-        <p class="comp-card-desc">Translating operational workflows into structured system flows, ensuring the process can be translated clearly into system behavior.</p>
-        <div class="comp-skill-tags">
-          <span class="comp-skill-tag">BPMN 2.0</span>
-          <span class="comp-skill-tag">draw.io</span>
-          <span class="comp-skill-tag">Workflow Design</span>
-        </div>
-      </div>
-
-      <div class="comp-card">
-        <div class="comp-icon amber">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></svg>
-        </div>
-        <h3>System Implementation &amp; UAT</h3>
-        <p class="comp-card-desc">Supporting system delivery from requirements to go-live, including test scenarios, UAT coordination, issue tracking, and user feedback follow-up.</p>
-        <div class="comp-skill-tags">
-          <span class="comp-skill-tag">UAT</span>
-          <span class="comp-skill-tag">Test Case Design</span>
-          <span class="comp-skill-tag">Go-live Support</span>
-        </div>
-      </div>
-
-      <div class="comp-card">
-        <div class="comp-icon blue">
-          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-        </div>
-        <h3>Data Analysis &amp; Dashboard</h3>
-        <p class="comp-card-desc">Turning raw operational data into structured insights that support decision-making and performance monitoring.</p>
-        <div class="comp-skill-tags">
-          <span class="comp-skill-tag">SQL</span>
-          <span class="comp-skill-tag">Excel</span>
-          <span class="comp-skill-tag">Looker Studio</span>
-          <span class="comp-skill-tag">Google Colab</span>
-        </div>
-      </div>
-
-      <div class="comp-card">
-        <div class="comp-icon teal">
-          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-        </div>
-        <h3>Stakeholder Management</h3>
-        <p class="comp-card-desc">Acting as the liaison between business users, developers, and external vendors to clarify needs, align expectations, and keep delivery moving.</p>
-        <div class="comp-skill-tags">
-          <span class="comp-skill-tag">Cross-functional Coordination</span>
-          <span class="comp-skill-tag">ClickUp</span>
-        </div>
-      </div>
-
-      <div class="comp-card">
-        <div class="comp-icon amber">
-          <svg viewBox="0 0 24 24"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
-        </div>
-        <h3>Integration &amp; API Mapping</h3>
-        <p class="comp-card-desc">Defining data flows, trigger logic, and synchronization rules across integrated systems to ensure consistent and accurate data movement.</p>
-        <div class="comp-skill-tags">
-          <span class="comp-skill-tag">API Mapping</span>
-          <span class="comp-skill-tag">Data Validation</span>
-          <span class="comp-skill-tag">SQL</span>
-        </div>
-      </div>
-
+    <div class="index-grid sec-head">
+      <div class="rail section-label"><span class="sec-num">02</span>Work Experience</div>
+      <h2 class="content section-title" id="experience-title">Where I Turned Learning into Practice</h2>
     </div>
-  </div>
-</section>
-
-
-<!-- EXPERIENCE -->
-<section class="section" id="experience">
-  <div class="wrap">
-    <div class="section-label">Work Experience</div>
-    <h2 class="section-title">Where I Turned Learning into Practice</h2>
 
     <div class="timeline">
 
-      <!-- PT Mitra Cakra Digital -->
-      <div class="timeline-item">
-        <div class="timeline-dot current"></div>
-        <div class="timeline-period">Sep 2025 – Present</div>
-        <div class="timeline-company">PT Mitra Cakra Digital</div>
-        <div class="timeline-role-line">IT Business Analyst · Bogor, Indonesia</div>
-        <span class="exp-role-tag fulltime">Full-time</span>
-        <div class="timeline-impact">
-          <div class="impact-stat">
-            <strong>3</strong>
-            System go-lives
+      <!-- Mekari -->
+      <article class="index-grid job current" data-x-item>
+        <div class="rail job-rail">
+          <span class="job-date">Jul 2026 – Present</span>
+          <span class="job-type">Full-time</span>
+        </div>
+        <div class="content job-main">
+          <div class="timeline-dot current" aria-hidden="true"></div>
+          <div class="job-head">
+            <h3 class="timeline-company">Mekari (PT Mid Solusi Nusantara)</h3>
+            <span class="current-label">Current role</span>
           </div>
-          <div class="impact-stat">
-            <strong>3 domains</strong>
-            Legal · Finance · HR
+          <div class="timeline-role-line">System Analyst · Jakarta, Indonesia</div>
+          <p class="job-overview">System Analyst in the Solution Enablement team, focusing on system analysis and integration between Mekari Officeless applications, Mekari core products, and/or external applications.</p>
+          <div class="timeline-impact">
+            <div class="impact-stat">
+              <strong>11</strong>
+              Projects handled
+            </div>
+            <div class="impact-stat">
+              <strong>2</strong>
+              Project go-lives
+            </div>
+            <div class="impact-stat">
+              <strong>6</strong>
+              Business areas
+            </div>
+          </div>
+
+          <button class="x-toggle" type="button" aria-expanded="false" aria-controls="xp-mekari">
+            <span>View details</span><span class="x-icon" aria-hidden="true"></span>
+          </button>
+          <div class="collapse" id="xp-mekari">
+            <div class="collapse-inner">
+              <div class="xp-body">
+                <div class="strengths">
+                  <div class="strength">
+                    <h4>System analysis &amp; functional documentation</h4>
+                    <ul class="exp-points">
+                      <li>Gather and analyze requirements, and translate them into Business Requirement Documents (BRD) and Functional Specification Documents (FSD).</li>
+                      <li>Prepare Change Requests (CR) and conduct impact analysis for requirement changes and system enhancements.</li>
+                      <li>Visualize system flows using BPMN 2.0.</li>
+                    </ul>
+                  </div>
+
+                  <div class="strength">
+                    <h4>System integration &amp; cross-functional coordination</h4>
+                    <ul class="exp-points">
+                      <li>Analyze client requirements and project scope, and identify the relevant Mekari core products for integration.</li>
+                      <li>Analyze integration requirements and data mapping between client applications and Mekari core products.</li>
+                      <li>Align requirements with Sales in technical kickoff sessions, and coordinate with Project Managers, developers, and stakeholders.</li>
+                    </ul>
+                    <p class="strength-sub">Integration exposure</p>
+                    <ul class="tag-list" aria-label="Integration exposure">
+                      <li>Mekari ERP</li>
+                      <li>Mekari Talenta</li>
+                      <li>Mekari Jurnal</li>
+                      <li>Mekari Sign</li>
+                      <li>External systems such as Odoo</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="xp-block">
+                  <h4>Cross-domain adaptability</h4>
+                  <p class="strength-intro">Analyze requirements across diverse business domains:</p>
+                  <div class="domain-groups">
+                    <div class="domain-group">
+                      <h5>Procurement &amp; Vendor</h5>
+                      <ul class="tag-list">
+                        <li>Procurement &amp; Sourcing</li>
+                        <li>Vendor Management</li>
+                      </ul>
+                    </div>
+                    <div class="domain-group">
+                      <h5>Finance</h5>
+                      <ul class="tag-list">
+                        <li>Finance, Accounting &amp; Taxation</li>
+                        <li>Payroll &amp; Cost Allocation</li>
+                      </ul>
+                    </div>
+                    <div class="domain-group">
+                      <h5>People</h5>
+                      <ul class="tag-list">
+                        <li>HR Operations &amp; Workforce Management</li>
+                        <li>Performance Management</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="xp-block">
+                  <h4>Key contributions</h4>
+                  <ul class="exp-points">
+                    <li>Contributed to two project go-lives: one from requirement analysis and documentation through implementation and go-live, and one joined at its final testing stage to review development outcomes through internal QA showcases and provide feedback on alignment with functional requirements.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-        <ul class="exp-points">
-          <li>Contributed to end-to-end delivery of 3 system go-lives: law firm operations app, finance integration, vendor analytics, and HCMS.</li>
-          <li>Produced Business Requirement Documents (BRD) and Functional Specification Documents (FSD), and visualized workflows using BPMN 2.0 notation.</li>
-          <li>Defined API mappings, data flow diagrams, and trigger logic to ensure accurate cross-module data synchronization.</li>
-          <li>Coordinated UAT sessions by preparing test scenarios, managing stakeholder feedback, and ensuring closure before go-live.</li>
-          <li>Managed project tracking and timelines using ClickUp, acting as liaison between business stakeholders, developers, and external vendors.</li>
-          <li>Configured HCMS system setup using Frappe HR and collaborated with developers on custom UI development.</li>
-        </ul>
-      </div>
+      </article>
+
+      <!-- PT Mitra Cakra Digital -->
+      <article class="index-grid job" data-x-item>
+        <div class="rail job-rail">
+          <span class="job-date">Sep 2025 – Jul 2026</span>
+          <span class="job-type">Contract</span>
+        </div>
+        <div class="content job-main">
+          <div class="timeline-dot" aria-hidden="true"></div>
+          <div class="job-head">
+            <h3 class="timeline-company">PT Mitra Cakra Digital</h3>
+          </div>
+          <div class="timeline-role-line">IT Business Analyst · Bogor, Indonesia</div>
+          <p class="job-overview">Contributed to end-to-end delivery of 2 system go-lives (law firm operations app and finance integration &amp; vendor analytics) and created FSDs for all three projects, including an HCMS project.</p>
+          <div class="timeline-impact">
+            <div class="impact-stat">
+              <strong>2</strong>
+              System go-lives
+            </div>
+            <div class="impact-stat">
+              <strong>3</strong>
+              FSD projects
+            </div>
+            <div class="impact-stat">
+              <strong>3</strong>
+              Business domains<span class="impact-sub">Legal · Finance · HR</span>
+            </div>
+          </div>
+
+          <button class="x-toggle" type="button" aria-expanded="false" aria-controls="xp-mcd">
+            <span>View details</span><span class="x-icon" aria-hidden="true"></span>
+          </button>
+          <div class="collapse" id="xp-mcd">
+            <div class="collapse-inner">
+              <div class="xp-body">
+                <div>
+                  <h4 class="xp-label">Projects</h4>
+                  <ul class="xp-projects">
+                    <li>
+                      <span class="xp-project-title">Law Firm Daily Operations App</span>
+                      <span class="xp-status">Go-live</span>
+                      <a class="xp-link" href="#case-law" data-open-case>→ Case study 02</a>
+                    </li>
+                    <li>
+                      <span class="xp-project-title">Finance Integration &amp; Vendor Analytics</span>
+                      <span class="xp-status">Go-live</span>
+                      <a class="xp-link" href="#case-finance" data-open-case>→ Case study 03</a>
+                    </li>
+                    <li>
+                      <span class="xp-project-title">Human Capital Management System (HCMS)</span>
+                      <span class="xp-status">FSD creation</span>
+                      <a class="xp-link" href="#case-hcms" data-open-case>→ Case study 04</a>
+                    </li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 class="xp-label">Contributions</h4>
+                  <ul class="exp-points">
+                    <li>Produced Business Requirement Documents (BRD) and Functional Specification Documents (FSD), and visualized workflows using BPMN 2.0 notation.</li>
+                    <li>Defined API mappings, data flow diagrams, and trigger logic to ensure accurate cross-module data synchronization.</li>
+                    <li>Coordinated UAT sessions by preparing test scenarios, managing stakeholder feedback, and ensuring closure before go-live.</li>
+                    <li>Managed project tracking and timelines using ClickUp, acting as liaison between business stakeholders, developers, and external vendors.</li>
+                    <li>Configured HCMS system setup using Frappe HR and collaborated with developers on custom UI development.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
 
       <!-- Samator Group -->
-      <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <div class="timeline-period">Dec 2024 – Aug 2025</div>
-        <div class="timeline-company">Samator Group</div>
-        <div class="timeline-role-line">Business Intelligence Intern · Surabaya, Indonesia</div>
-        <span class="exp-role-tag internship">Internship</span>
-        <div class="timeline-impact">
-          <div class="impact-stat">
-            <strong>890+</strong>
-            Test cases executed
+      <article class="index-grid job" data-x-item>
+        <div class="rail job-rail">
+          <span class="job-date">Dec 2024 – Aug 2025</span>
+          <span class="job-type">Internship</span>
+        </div>
+        <div class="content job-main">
+          <div class="timeline-dot" aria-hidden="true"></div>
+          <div class="job-head">
+            <h3 class="timeline-company">Samator Group</h3>
+          </div>
+          <div class="timeline-role-line">Business Intelligence Intern · Surabaya, Indonesia</div>
+          <p class="job-overview">Proposed adoption of a third-party ticketing vendor to streamline internal support communication, including vendor research and internal recommendation documentation.</p>
+          <div class="timeline-impact">
+            <div class="impact-stat">
+              <strong>890+</strong>
+              Test cases executed
+            </div>
+          </div>
+
+          <button class="x-toggle" type="button" aria-expanded="false" aria-controls="xp-samator">
+            <span>View details</span><span class="x-icon" aria-hidden="true"></span>
+          </button>
+          <div class="collapse" id="xp-samator">
+            <div class="collapse-inner">
+              <div class="xp-body">
+                <div>
+                  <h4 class="xp-label">Projects</h4>
+                  <ul class="xp-projects">
+                    <li>
+                      <span class="xp-project-title">ERP &amp; Asset Management System Testing</span>
+                      <span></span>
+                      <a class="xp-link" href="#case-erp" data-open-case>→ Case study 05</a>
+                    </li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 class="xp-label">Contributions</h4>
+                  <ul class="exp-points">
+                    <li>Analyzed ERP and asset management workflows to identify process gaps and support improvement initiatives across departments.</li>
+                    <li>Executed testing across 890+ scenarios for ERP workflows and enterprise asset management platforms prior to system launch.</li>
+                    <li>Optimized SQL queries used in business dashboards, improving data accuracy and load performance.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-        <ul class="exp-points">
-          <li>Proposed adoption of a third-party ticketing vendor to streamline internal support communication, including vendor research and internal recommendation documentation.</li>
-          <li>Analyzed ERP and asset management workflows to identify process gaps and support improvement initiatives across departments.</li>
-          <li>Executed testing across 890+ scenarios for ERP workflows and enterprise asset management platforms prior to system launch.</li>
-          <li>Optimized SQL queries used in business dashboards, improving data accuracy and load performance.</li>
-        </ul>
-      </div>
+      </article>
 
       <!-- PT United Tractors -->
-      <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <div class="timeline-period">Feb – Jun 2024</div>
-        <div class="timeline-company">PT United Tractors Tbk</div>
-        <div class="timeline-role-line">IT &amp; Data Science Developer Intern · Jakarta, Indonesia</div>
-        <span class="exp-role-tag internship">Internship</span>
-        <div class="timeline-impact">
-          <div class="impact-stat">
-            <strong>1,500+</strong>
-            Records/month tracked
+      <article class="index-grid job" data-x-item>
+        <div class="rail job-rail">
+          <span class="job-date">Feb – Jun 2024</span>
+          <span class="job-type">Internship</span>
+        </div>
+        <div class="content job-main">
+          <div class="timeline-dot" aria-hidden="true"></div>
+          <div class="job-head">
+            <h3 class="timeline-company">PT United Tractors Tbk</h3>
+          </div>
+          <div class="timeline-role-line">IT &amp; Data Science Developer Intern · Jakarta, Indonesia</div>
+          <p class="job-overview">Built Excel-based monthly dashboards tracking 1,500+ IT support ticket records per month, covering agent performance, SLA compliance, issue categories, and root causes.</p>
+          <div class="timeline-impact">
+            <div class="impact-stat">
+              <strong>1,500+</strong>
+              Records/month tracked
+            </div>
+          </div>
+
+          <button class="x-toggle" type="button" aria-expanded="false" aria-controls="xp-ut">
+            <span>View details</span><span class="x-icon" aria-hidden="true"></span>
+          </button>
+          <div class="collapse" id="xp-ut">
+            <div class="collapse-inner">
+              <div class="xp-body">
+                <div>
+                  <h4 class="xp-label">Projects</h4>
+                  <ul class="xp-projects">
+                    <li>
+                      <span class="xp-project-title">Performance Monthly Dashboard</span>
+                      <span></span>
+                      <a class="xp-link" href="#case-dashboard" data-open-case>→ Case study 06</a>
+                    </li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 class="xp-label">Contributions</h4>
+                  <ul class="exp-points">
+                    <li>Authored step-by-step technical documentation for the Service Division to resolve ERP-related ticket issues.</li>
+                    <li>Designed a Figma interface for the Corporate Strategy &amp; Technology Helpdesk Team to improve operational efficiency and user experience.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-        <ul class="exp-points">
-          <li>Built Excel-based monthly dashboards tracking 1,500+ IT support ticket records per month, covering agent performance, SLA compliance, issue categories, and root causes.</li>
-          <li>Authored step-by-step technical documentation for the Service Division to resolve ERP-related ticket issues.</li>
-          <li>Designed a Figma interface for the Corporate Strategy &amp; Technology Helpdesk Team to improve operational efficiency and user experience.</li>
-        </ul>
-      </div>
+      </article>
 
       <!-- Yayasan Generasi Maju Berkarya -->
-      <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <div class="timeline-period">Jul 2023 – May 2024</div>
-        <div class="timeline-company">Yayasan Generasi Maju Berkarya</div>
-        <div class="timeline-role-line">Leaders Surabaya · Surabaya, Indonesia</div>
-        <span class="exp-role-tag leadership">Leadership</span>
-        <ul class="exp-points">
-          <li>Secured 20+ external partners to support program initiatives, handling external stakeholder engagement end-to-end.</li>
-          <li>Led organization of monthly technology-focused events, achieving an average satisfaction rate of 97%.</li>
-          <li>Awarded Best Chapter for excellence in leadership, event organization, and community impact.</li>
+      <article class="index-grid job" data-x-item>
+        <div class="rail job-rail">
+          <span class="job-date">Jul 2023 – May 2024</span>
+          <span class="job-type">Leadership</span>
+        </div>
+        <div class="content job-main">
+          <div class="timeline-dot" aria-hidden="true"></div>
+          <div class="job-head">
+            <h3 class="timeline-company">Yayasan Generasi Maju Berkarya</h3>
+          </div>
+          <div class="timeline-role-line">Leaders Surabaya · Surabaya, Indonesia</div>
+          <p class="job-overview">Secured 20+ external partners to support program initiatives, handling external stakeholder engagement end-to-end.</p>
+
+          <button class="x-toggle" type="button" aria-expanded="false" aria-controls="xp-ygmb">
+            <span>View details</span><span class="x-icon" aria-hidden="true"></span>
+          </button>
+          <div class="collapse" id="xp-ygmb">
+            <div class="collapse-inner">
+              <div class="xp-body">
+                <div>
+                  <h4 class="xp-label">Contributions</h4>
+                  <ul class="exp-points">
+                    <li>Led organization of monthly technology-focused events, achieving an average satisfaction rate of 97%.</li>
+                    <li>Awarded Best Chapter for excellence in leadership, event organization, and community impact.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- 03 CASE STUDIES -->
+<section class="section warm" id="projects" aria-labelledby="projects-title">
+  <div class="wrap">
+    <div class="index-grid sec-head">
+      <div class="rail section-label"><span class="sec-num">03</span>Case Studies</div>
+      <div class="content">
+        <h2 class="section-title" id="projects-title">How I Work Through Real Projects</h2>
+        <ul class="role-legend" aria-label="Role legend">
+          <li><span class="role-badge ba">BA</span>Business Analyst</li>
+          <li><span class="role-badge sa">SA</span>System Analyst</li>
+          <li><span class="role-badge pm">PM</span>Project Manager</li>
         </ul>
       </div>
-
     </div>
-  </div>
-</section>
 
-
-<!-- PROJECTS / CASE STUDIES -->
-<section class="section" id="projects" style="background: var(--warm-gray);">
-  <div class="wrap">
-    <div class="section-label">Case Studies</div>
-    <h2 class="section-title">How I Work Through Real Projects</h2>
-
-
-        <!-- Project 1: Law Firm Daily Operations App -->
-    <div class="project-card">
-      <div class="project-header">
-        <div>
-          <span class="project-tag mcd-law">IT Business Analyst · PT Mitra Cakra Digital</span>
-          <h3 class="project-title">Law Firm Daily Operations App</h3>
-          <p class="project-scope">System implementation project supporting daily operational processes for law firm users.</p>
+    <!-- Project: Mekari System Analyst workflow -->
+    <article class="index-grid project-card" id="case-mekari" data-x-item>
+      <div class="rail project-index">
+        <span class="project-num" aria-hidden="true">01</span>
+        <div class="project-role-badges">
+          <span class="role-badge sa">SA</span>
         </div>
+      </div>
+      <div class="content">
+        <span class="project-tag">System Analyst · Mekari (PT Mid Solusi Nusantara)</span>
+        <h3 class="project-title">System Analysis &amp; Integration</h3>
+        <p class="project-scope">How I contribute to integration projects between Mekari Officeless applications, Mekari core products, and/or external applications, working alongside Sales, Project Managers, developers, QA, and stakeholders.</p>
+
+        <button class="x-toggle" type="button" aria-expanded="false" aria-controls="case-mekari-details">
+          <span data-label-open="Close" data-label-closed="Read case study">Read case study</span><span class="x-icon" aria-hidden="true"></span>
+        </button>
+        <div class="collapse" id="case-mekari-details">
+          <div class="collapse-inner">
+        <div class="project-body">
+          <div class="project-col">
+            <h4 class="project-col-title">Workflow</h4>
+            <ol class="workflow-steps">
+              <li>
+                <span class="step-num" aria-hidden="true">1</span>
+                <div><strong>Technical kickoff &amp; requirement alignment</strong>
+                <p>Participate in technical kickoff sessions to understand client requirements and project scope, and align them with Sales.</p></div>
+              </li>
+              <li>
+                <span class="step-num" aria-hidden="true">2</span>
+                <div><strong>Requirement analysis &amp; functional documentation</strong>
+                <p>Analyze requirements and translate them into BRDs and FSDs, and prepare Change Requests (CR) with impact analysis when requirements change.</p></div>
+              </li>
+              <li>
+                <span class="step-num" aria-hidden="true">3</span>
+                <div><strong>Application structure, workflow &amp; integration design</strong>
+                <p>Define application structure, required pages and functionalities, user flows, business rules, and validations using Mekari Officeless' low-code platform. Design process workflows with BPMN 2.0 and analyze integration requirements and data mapping between client applications and Mekari core products.</p></div>
+              </li>
+              <li>
+                <span class="step-num" aria-hidden="true">4</span>
+                <div><strong>Cross-functional coordination</strong>
+                <p>Coordinate with Project Managers, developers, and stakeholders so requirements stay aligned during delivery.</p></div>
+              </li>
+              <li>
+                <span class="step-num" aria-hidden="true">5</span>
+                <div><strong>Development review &amp; go-live support</strong>
+                <p>Review development outcomes through internal showcases with QA, provide feedback on alignment with functional requirements, and participate in go-live activities.</p></div>
+              </li>
+            </ol>
+          </div>
+
+          <div class="project-col panel">
+            <h4 class="project-col-title">Key Contributions</h4>
+            <p class="project-detail-value">Contributed to two project go-lives: one from requirement analysis and documentation through implementation and go-live, and one joined at its final testing stage to review development outcomes through internal QA showcases and provide feedback on alignment with functional requirements.</p>
+
+            <h4 class="project-col-title spaced">Integration Exposure</h4>
+            <div class="project-skill-chips">
+              <span class="project-skill-chip">Mekari ERP</span>
+              <span class="project-skill-chip">Mekari Talenta</span>
+              <span class="project-skill-chip">Mekari Jurnal</span>
+              <span class="project-skill-chip">Mekari Sign</span>
+              <span class="project-skill-chip">External systems such as Odoo</span>
+            </div>
+          </div>
+        </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Project 1: Law Firm Daily Operations App -->
+    <article class="index-grid project-card" id="case-law" data-x-item>
+      <div class="rail project-index">
+        <span class="project-num" aria-hidden="true">02</span>
         <div class="project-role-badges">
           <span class="role-badge ba">BA</span>
           <span class="role-badge sa">SA</span>
           <span class="role-badge pm">PM</span>
         </div>
       </div>
+      <div class="content">
+        <span class="project-tag">IT Business Analyst · PT Mitra Cakra Digital</span>
+        <h3 class="project-title">Law Firm Daily Operations App</h3>
+        <p class="project-scope">System implementation project supporting daily operational processes for law firm users.</p>
 
-      <div class="project-body">
-        <div class="project-col">
-          <div class="project-col-title">Overview &amp; Contribution</div>
-          <p class="project-desc">
-            Worked closely with business users and developers to clarify changing requirements, translate operational needs into functional specifications, and ensure the system behavior aligned with how users worked day to day. I also supported UAT coordination, issue follow-up, and go-live preparation.
-          </p>
-          <div class="project-skill-chips">
-            <span class="project-skill-chip">Requirement Clarification</span>
-            <span class="project-skill-chip">Workflow Validation</span>
-            <span class="project-skill-chip">UAT Coordination</span>
-            <span class="project-skill-chip">Go-live Support</span>
+        <button class="x-toggle" type="button" aria-expanded="false" aria-controls="case-law-details">
+          <span data-label-open="Close" data-label-closed="Read case study">Read case study</span><span class="x-icon" aria-hidden="true"></span>
+        </button>
+        <div class="collapse" id="case-law-details">
+          <div class="collapse-inner">
+        <div class="project-body">
+          <div class="project-col">
+            <h4 class="project-col-title">Overview &amp; Contribution</h4>
+            <p class="project-desc">
+              Worked closely with business users and developers to clarify changing requirements, translate operational needs into functional specifications, and ensure the system behavior aligned with how users worked day to day. I also supported UAT coordination, issue follow-up, and go-live preparation.
+            </p>
+            <div class="project-skill-chips">
+              <span class="project-skill-chip">Requirement Clarification</span>
+              <span class="project-skill-chip">Workflow Validation</span>
+              <span class="project-skill-chip">UAT Coordination</span>
+              <span class="project-skill-chip">Go-live Support</span>
+            </div>
+          </div>
+
+          <div class="project-col panel">
+            <h4 class="project-col-title">Key Deliverables</h4>
+            <ul class="contrib-list">
+              <li><span class="contrib-icon ba">BA</span><span>Requirement clarification and validation</span></li>
+              <li><span class="contrib-icon sa">SA</span><span>Workflow and system behavior alignment</span></li>
+              <li><span class="contrib-icon ba">BA</span><span>UAT coordination and issue follow-up</span></li>
+              <li><span class="contrib-icon pm">PM</span><span>Go-live preparation and user support</span></li>
+            </ul>
+
+            <h4 class="project-col-title spaced">Skills Demonstrated</h4>
+            <p class="project-detail-value">Business analysis, requirement clarification, system behavior validation, stakeholder coordination, UAT management</p>
           </div>
         </div>
-
-        <div class="project-col">
-          <div class="project-col-title">Key Deliverables</div>
-          <ul class="contrib-list">
-            <li><span class="contrib-icon ba">—</span><span>Requirement clarification and validation</span></li>
-            <li><span class="contrib-icon sa">—</span><span>Workflow and system behavior alignment</span></li>
-            <li><span class="contrib-icon ba">—</span><span>UAT coordination and issue follow-up</span></li>
-            <li><span class="contrib-icon pm">—</span><span>Go-live preparation and user support</span></li>
-          </ul>
-
-          <div class="project-col-title" style="margin-top: 20px;">Skills Demonstrated</div>
-          <p class="project-detail-value">Business analysis, requirement clarification, system behavior validation, stakeholder coordination, UAT management</p>
+          </div>
         </div>
       </div>
-    </div>
+    </article>
+
     <!-- Project 2: Finance Integration & Vendor Analytics -->
-    <div class="project-card">
-      <div class="project-header">
-        <div>
-          <span class="project-tag mcd-finance">IT Business Analyst · PT Mitra Cakra Digital</span>
-          <h3 class="project-title">Finance Integration &amp; Vendor Analytics</h3>
-          <p class="project-scope">System integration project connecting finance modules and vendor performance tracking.</p>
-        </div>
+    <article class="index-grid project-card" id="case-finance" data-x-item>
+      <div class="rail project-index">
+        <span class="project-num" aria-hidden="true">03</span>
         <div class="project-role-badges">
           <span class="role-badge ba">BA</span>
           <span class="role-badge sa">SA</span>
           <span class="role-badge pm">PM</span>
         </div>
       </div>
-      <div class="project-body">
-        <div class="project-col">
-          <div class="project-col-title">Overview &amp; Contribution</div>
-          <p class="project-desc">
-            Defined how the integration should work, including how data flows between systems, what triggers synchronization, and how discrepancies should be validated. I produced the FSD and tracked the project timeline from design to deployment.
-          </p>
-          <div class="project-skill-chips">
-            <span class="project-skill-chip">FSD</span>
-            <span class="project-skill-chip">API Mapping</span>
-            <span class="project-skill-chip">Data Synchronization Logic</span>
-            <span class="project-skill-chip">SQL Validation</span>
-            <span class="project-skill-chip">Project Timeline Management</span>
+      <div class="content">
+        <span class="project-tag">IT Business Analyst · PT Mitra Cakra Digital</span>
+        <h3 class="project-title">Finance Integration &amp; Vendor Analytics</h3>
+        <p class="project-scope">System integration project connecting finance modules and vendor performance tracking.</p>
+
+        <button class="x-toggle" type="button" aria-expanded="false" aria-controls="case-finance-details">
+          <span data-label-open="Close" data-label-closed="Read case study">Read case study</span><span class="x-icon" aria-hidden="true"></span>
+        </button>
+        <div class="collapse" id="case-finance-details">
+          <div class="collapse-inner">
+        <div class="project-body">
+          <div class="project-col">
+            <h4 class="project-col-title">Overview &amp; Contribution</h4>
+            <p class="project-desc">
+              Defined how the integration should work, including how data flows between systems, what triggers synchronization, and how discrepancies should be validated. I produced the FSD and tracked the project timeline from design to deployment.
+            </p>
+            <div class="project-skill-chips">
+              <span class="project-skill-chip">FSD</span>
+              <span class="project-skill-chip">API Mapping</span>
+              <span class="project-skill-chip">Data Synchronization Logic</span>
+              <span class="project-skill-chip">SQL Validation</span>
+              <span class="project-skill-chip">Project Timeline Management</span>
+            </div>
+          </div>
+
+          <div class="project-col panel">
+            <h4 class="project-col-title">Key Deliverables</h4>
+            <ul class="contrib-list">
+              <li><span class="contrib-icon ba">BA</span><span>Functional Specification Document (FSD)</span></li>
+              <li><span class="contrib-icon sa">SA</span><span>API mapping &amp; data flow documentation</span></li>
+              <li><span class="contrib-icon sa">SA</span><span>Data synchronization logic design</span></li>
+              <li><span class="contrib-icon sa">SA</span><span>SQL-based data validation queries</span></li>
+              <li><span class="contrib-icon pm">PM</span><span>Project timeline in ClickUp</span></li>
+            </ul>
+
+            <h4 class="project-col-title spaced">Skills Demonstrated</h4>
+            <p class="project-detail-value">Business analysis, integration design, cross-system coordination, technical documentation, UAT management</p>
           </div>
         </div>
-        <div class="project-col">
-          <div class="project-col-title">Key Deliverables</div>
-          <ul class="contrib-list">
-            <li><span class="contrib-icon ba">—</span><span>Functional Specification Document (FSD)</span></li>
-            <li><span class="contrib-icon sa">—</span><span>API mapping &amp; data flow documentation</span></li>
-            <li><span class="contrib-icon sa">—</span><span>Data synchronization logic design</span></li>
-            <li><span class="contrib-icon sa">—</span><span>SQL-based data validation queries</span></li>
-            <li><span class="contrib-icon pm">—</span><span>Project timeline in ClickUp</span></li>
-          </ul>
-          <div class="project-col-title" style="margin-top: 20px;">Skills Demonstrated</div>
-          <p class="project-detail-value">Business analysis, integration design, cross-system coordination, technical documentation, UAT management</p>
+          </div>
         </div>
       </div>
-    </div>
+    </article>
 
     <!-- Project 3: HCMS -->
-    <div class="project-card">
-      <div class="project-header">
-        <div>
-          <span class="project-tag mcd-hcms">IT Business Analyst · PT Mitra Cakra Digital</span>
-          <h3 class="project-title">Human Capital Management System (HCMS)</h3>
-          <p class="project-scope">End-to-end implementation of an HCMS using Frappe HR to digitalize human capital processes.</p>
-        </div>
+    <article class="index-grid project-card" id="case-hcms" data-x-item>
+      <div class="rail project-index">
+        <span class="project-num" aria-hidden="true">04</span>
         <div class="project-role-badges">
           <span class="role-badge ba">BA</span>
           <span class="role-badge sa">SA</span>
           <span class="role-badge pm">PM</span>
         </div>
       </div>
-      <div class="project-body">
-        <div class="project-col">
-          <div class="project-col-title">Overview &amp; Contribution</div>
-          <p class="project-desc">
-Handled the process from requirement gathering and BRD/FSD preparation to Frappe HR configuration, payroll rule definition, custom UI coordination with developers, and UAT before go-live. This work required me to understand both HR processes, payroll calculation logic, and Frappe HR configuration.          <div class="project-skill-chips">
-          <div class="project-skill-chips">
-            <span class="project-skill-chip">BRD</span>
-            <span class="project-skill-chip">FSD</span>
-            <span class="project-skill-chip">Frappe HR</span>
-            <span class="project-skill-chip">Payroll Logic</span>
-            <span class="project-skill-chip">UAT Coordination</span>
-            <span class="project-skill-chip">System Configuration</span>
+      <div class="content">
+        <div class="project-meta">
+          <span class="project-tag">IT Business Analyst · PT Mitra Cakra Digital</span>
+          <span class="status-marker">FSD creation</span>
+        </div>
+        <h3 class="project-title">Human Capital Management System (HCMS)</h3>
+        <p class="project-scope">Implementation project for an HCMS using Frappe HR to digitalize human capital processes.</p>
+
+        <button class="x-toggle" type="button" aria-expanded="false" aria-controls="case-hcms-details">
+          <span data-label-open="Close" data-label-closed="Read case study">Read case study</span><span class="x-icon" aria-hidden="true"></span>
+        </button>
+        <div class="collapse" id="case-hcms-details">
+          <div class="collapse-inner">
+        <div class="project-body">
+          <div class="project-col">
+            <h4 class="project-col-title">Overview &amp; Contribution</h4>
+            <p class="project-desc">
+              Handled the process from requirement gathering and BRD/FSD preparation to Frappe HR configuration, payroll rule definition, custom UI coordination with developers, and UAT. This work required me to understand both HR processes, payroll calculation logic, and Frappe HR configuration.
+            </p>
+            <div class="project-skill-chips">
+              <span class="project-skill-chip">BRD</span>
+              <span class="project-skill-chip">FSD</span>
+              <span class="project-skill-chip">Frappe HR</span>
+              <span class="project-skill-chip">Payroll Logic</span>
+              <span class="project-skill-chip">UAT Coordination</span>
+              <span class="project-skill-chip">System Configuration</span>
+            </div>
           </div>
+
+          <div class="project-col panel">
+            <h4 class="project-col-title">Key Deliverables</h4>
+            <ul class="contrib-list">
+              <li><span class="contrib-icon ba">BA</span><span>Business Requirement Document (BRD)</span></li>
+              <li><span class="contrib-icon ba">BA</span><span>Functional Specification Document (FSD)</span></li>
+              <li><span class="contrib-icon ba">BA</span><span>Payroll calculation rule documentation</span></li>
+              <li><span class="contrib-icon ba">BA</span><span>UAT test scenarios &amp; issue logs</span></li>
+              <li><span class="contrib-icon sa">SA</span><span>System configuration in Frappe HR</span></li>
+              <li><span class="contrib-icon pm">PM</span><span>Project timeline management</span></li>
+            </ul>
+
+            <h4 class="project-col-title spaced">Skills Demonstrated</h4>
+            <p class="project-detail-value">Business analysis, HRIS process understanding, payroll calculation logic, system configuration, stakeholder coordination, UAT management</p>
           </div>
         </div>
-        <div class="project-col">
-          <div class="project-col-title">Key Deliverables</div>
-          <ul class="contrib-list">
-            <li><span class="contrib-icon ba">—</span><span>Business Requirement Document (BRD)</span></li>
-            <li><span class="contrib-icon ba">—</span><span>Functional Specification Document (FSD)</span></li>
-            <li><span class="contrib-icon ba">—</span><span>Payroll calculation rule documentation</span></li>
-            <li><span class="contrib-icon ba">—</span><span>UAT test scenarios &amp; issue logs</span></li>
-            <li><span class="contrib-icon sa">—</span><span>System configuration in Frappe HR</span></li>
-            <li><span class="contrib-icon pm">—</span><span>Project timeline management</span></li>
-          </ul>
-          <div class="project-col-title" style="margin-top: 20px;">Skills Demonstrated</div>
-          <p class="project-detail-value">Business analysis, HRIS process understanding, payroll calculation logic, system configuration, stakeholder coordination, UAT management</p>
+          </div>
         </div>
       </div>
-    </div>
+    </article>
 
     <!-- Project 4: ERP Testing Samator -->
-    <div class="project-card">
-      <div class="project-header">
-        <div>
-          <span class="project-tag samator">Business Intelligence Intern · Samator Group</span>
-          <h3 class="project-title">ERP &amp; Asset Management System Testing</h3>
-          <p class="project-scope">Pre-launch system validation for ERP workflows and enterprise asset management platform at Samator Group.</p>
-        </div>
+    <article class="index-grid project-card" id="case-erp" data-x-item>
+      <div class="rail project-index">
+        <span class="project-num" aria-hidden="true">05</span>
         <div class="project-role-badges">
           <span class="role-badge sa">SA</span>
           <span class="role-badge ba">BA</span>
         </div>
       </div>
-      <div class="project-body">
-        <div class="project-col">
-          <div class="project-col-title">Overview &amp; Contribution</div>
-          <p class="project-desc">
-            Executed 890+ test scenarios to validate ERP and asset management workflows before launch. I also analyzed existing workflows, identified process gaps, and proposed the adoption of a third-party ticketing vendor.
-          </p>
-          <div class="project-skill-chips">
-            <span class="project-skill-chip">System Testing</span>
-            <span class="project-skill-chip">ERP Analysis</span>
-            <span class="project-skill-chip">SQL Optimization</span>
-            <span class="project-skill-chip">Process Improvement</span>
+      <div class="content">
+        <span class="project-tag">Business Intelligence Intern · Samator Group</span>
+        <h3 class="project-title">ERP &amp; Asset Management System Testing</h3>
+        <p class="project-scope">Pre-launch system validation for ERP workflows and enterprise asset management platform at Samator Group.</p>
+
+        <button class="x-toggle" type="button" aria-expanded="false" aria-controls="case-erp-details">
+          <span data-label-open="Close" data-label-closed="Read case study">Read case study</span><span class="x-icon" aria-hidden="true"></span>
+        </button>
+        <div class="collapse" id="case-erp-details">
+          <div class="collapse-inner">
+        <div class="project-body">
+          <div class="project-col">
+            <h4 class="project-col-title">Overview &amp; Contribution</h4>
+            <p class="project-desc">
+              Executed 890+ test scenarios to validate ERP and asset management workflows before launch. I also analyzed existing workflows, identified process gaps, and proposed the adoption of a third-party ticketing vendor.
+            </p>
+            <div class="project-skill-chips">
+              <span class="project-skill-chip">System Testing</span>
+              <span class="project-skill-chip">ERP Analysis</span>
+              <span class="project-skill-chip">SQL Optimization</span>
+              <span class="project-skill-chip">Process Improvement</span>
+            </div>
+          </div>
+
+          <div class="project-col panel">
+            <h4 class="project-col-title">Key Deliverables</h4>
+            <ul class="contrib-list">
+              <li><span class="contrib-icon sa">SA</span><span>890+ test cases executed across ERP workflows</span></li>
+              <li><span class="contrib-icon sa">SA</span><span>SQL query optimization for dashboards</span></li>
+              <li><span class="contrib-icon ba">BA</span><span>Vendor research &amp; recommendation document</span></li>
+              <li><span class="contrib-icon ba">BA</span><span>Workflow analysis documentation</span></li>
+            </ul>
+
+            <h4 class="project-col-title spaced">Skills Demonstrated</h4>
+            <p class="project-detail-value">QA &amp; testing, ERP analysis, SQL, process analysis, business communication</p>
           </div>
         </div>
-        <div class="project-col">
-          <div class="project-col-title">Key Deliverables</div>
-          <ul class="contrib-list">
-            <li><span class="contrib-icon sa">—</span><span>890+ test cases executed across ERP workflows</span></li>
-            <li><span class="contrib-icon sa">—</span><span>SQL query optimization for dashboards</span></li>
-            <li><span class="contrib-icon ba">—</span><span>Vendor research &amp; recommendation document</span></li>
-            <li><span class="contrib-icon ba">—</span><span>Workflow analysis documentation</span></li>
-          </ul>
-          <div class="project-col-title" style="margin-top: 20px;">Skills Demonstrated</div>
-          <p class="project-detail-value">QA &amp; testing, ERP analysis, SQL, process analysis, business communication</p>
+          </div>
         </div>
       </div>
-    </div>
+    </article>
 
     <!-- Project 5: Monthly Dashboard UT -->
-    <div class="project-card">
-      <div class="project-header">
-        <div>
-          <span class="project-tag ut">IT &amp; Data Science Developer Intern · PT United Tractors Tbk</span>
-          <h3 class="project-title">Performance Monthly Dashboard</h3>
-          <p class="project-scope">Operational dashboard to monitor and evaluate monthly performance for the Service Division.</p>
-        </div>
+    <article class="index-grid project-card" id="case-dashboard" data-x-item>
+      <div class="rail project-index">
+        <span class="project-num" aria-hidden="true">06</span>
         <div class="project-role-badges">
           <span class="role-badge ba">BA</span>
         </div>
       </div>
-      <div class="project-body">
-        <div class="project-col">
-          <div class="project-col-title">Overview &amp; Contribution</div>
-          <p class="project-desc">
-            Designed and built an Excel-based monthly dashboard that visualized 1,500+ ticket records per month. The dashboard covered agent performance, SLA compliance, issue categories, and root cause analysis, helping the Service Division monitor recurring operational performance more clearly.
-          </p>
-          <div class="project-skill-chips">
-            <span class="project-skill-chip">Excel Dashboard</span>
-            <span class="project-skill-chip">Data Visualization</span>
-            <span class="project-skill-chip">Operational Reporting</span>
-            <span class="project-skill-chip">Technical Documentation</span>
+      <div class="content">
+        <span class="project-tag">IT &amp; Data Science Developer Intern · PT United Tractors Tbk</span>
+        <h3 class="project-title">Performance Monthly Dashboard</h3>
+        <p class="project-scope">Operational dashboard to monitor and evaluate monthly performance for the Service Division.</p>
+
+        <button class="x-toggle" type="button" aria-expanded="false" aria-controls="case-dashboard-details">
+          <span data-label-open="Close" data-label-closed="Read case study">Read case study</span><span class="x-icon" aria-hidden="true"></span>
+        </button>
+        <div class="collapse" id="case-dashboard-details">
+          <div class="collapse-inner">
+        <div class="project-body">
+          <div class="project-col">
+            <h4 class="project-col-title">Overview &amp; Contribution</h4>
+            <p class="project-desc">
+              Designed and built an Excel-based monthly dashboard that visualized 1,500+ ticket records per month. The dashboard covered agent performance, SLA compliance, issue categories, and root cause analysis, helping the Service Division monitor recurring operational performance more clearly.
+            </p>
+            <div class="project-skill-chips">
+              <span class="project-skill-chip">Excel Dashboard</span>
+              <span class="project-skill-chip">Data Visualization</span>
+              <span class="project-skill-chip">Operational Reporting</span>
+              <span class="project-skill-chip">Technical Documentation</span>
+            </div>
+          </div>
+
+          <div class="project-col panel">
+            <h4 class="project-col-title">Key Deliverables</h4>
+            <ul class="contrib-list">
+              <li><span class="contrib-icon ba">BA</span><span>Monthly Excel dashboard</span></li>
+              <li><span class="contrib-icon ba">BA</span><span>SLA &amp; agent performance tracking</span></li>
+              <li><span class="contrib-icon ba">BA</span><span>Issue category &amp; root cause breakdown</span></li>
+              <li><span class="contrib-icon sa">SA</span><span>ERP ticket resolution documentation</span></li>
+            </ul>
+
+            <h4 class="project-col-title spaced">Skills Demonstrated</h4>
+            <p class="project-detail-value">Data analysis, dashboard design, operational reporting, performance monitoring, root cause analysis, and technical documentation</p>
           </div>
         </div>
-        <div class="project-col">
-          <div class="project-col-title">Key Deliverables</div>
-          <ul class="contrib-list">
-            <li><span class="contrib-icon ba">—</span><span>Monthly Excel dashboard</span></li>
-            <li><span class="contrib-icon ba">—</span><span>SLA &amp; agent performance tracking</span></li>
-            <li><span class="contrib-icon ba">—</span><span>Issue category &amp; root cause breakdown</span></li>
-            <li><span class="contrib-icon sa">—</span><span>ERP ticket resolution documentation</span></li>
-          </ul>
-          <div class="project-col-title" style="margin-top: 20px;">Skills Demonstrated</div>
-          <p class="project-detail-value">Data analysis, dashboard design, operational reporting, performance monitoring, root cause analysis, and technical documentation</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+
+<!-- 04 SKILLS / CORE COMPETENCIES -->
+<section class="section cream" id="skills" aria-labelledby="skills-title">
+  <div class="wrap">
+    <div class="index-grid sec-head">
+      <div class="rail section-label"><span class="sec-num">04</span>Core Competencies</div>
+      <h2 class="content section-title" id="skills-title">What I Bring to the Table</h2>
+    </div>
+
+    <div class="index-grid">
+      <div class="content comp-grid">
+
+        <div class="comp-card">
+          <div class="comp-icon blue">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="2"/><path d="M9 12h6M9 16h4"/></svg>
+          </div>
+          <h3>Requirements &amp; Documentation</h3>
+          <p class="comp-card-desc">Gathering and structuring user needs into formal documents that can be understood by both users and developers.</p>
+          <div class="comp-skill-tags">
+            <span class="comp-skill-tag">Figma</span>
+            <span class="comp-skill-tag">BRD</span>
+            <span class="comp-skill-tag">FSD</span>
+            <span class="comp-skill-tag">Requirement Gathering</span>
+          </div>
+        </div>
+
+        <div class="comp-card">
+          <div class="comp-icon teal">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+          </div>
+          <h3>Business Process Design</h3>
+          <p class="comp-card-desc">Translating operational workflows into structured system flows, ensuring the process can be translated clearly into system behavior.</p>
+          <div class="comp-skill-tags">
+            <span class="comp-skill-tag">BPMN 2.0</span>
+            <span class="comp-skill-tag">draw.io</span>
+            <span class="comp-skill-tag">Workflow Design</span>
+          </div>
+        </div>
+
+        <div class="comp-card">
+          <div class="comp-icon amber">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></svg>
+          </div>
+          <h3>System Implementation &amp; UAT</h3>
+          <p class="comp-card-desc">Supporting system delivery from requirements to go-live, including test scenarios, UAT coordination, issue tracking, and user feedback follow-up.</p>
+          <div class="comp-skill-tags">
+            <span class="comp-skill-tag">UAT</span>
+            <span class="comp-skill-tag">Test Case Design</span>
+            <span class="comp-skill-tag">Go-live Support</span>
+          </div>
+        </div>
+
+        <div class="comp-card">
+          <div class="comp-icon blue">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          </div>
+          <h3>Data Analysis &amp; Dashboard</h3>
+          <p class="comp-card-desc">Turning raw operational data into structured insights that support decision-making and performance monitoring.</p>
+          <div class="comp-skill-tags">
+            <span class="comp-skill-tag">SQL</span>
+            <span class="comp-skill-tag">Excel</span>
+            <span class="comp-skill-tag">Looker Studio</span>
+            <span class="comp-skill-tag">Google Colab</span>
+          </div>
+        </div>
+
+        <div class="comp-card">
+          <div class="comp-icon teal">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h3>Stakeholder Management</h3>
+          <p class="comp-card-desc">Acting as the liaison between business users, developers, and external vendors to clarify needs, align expectations, and keep delivery moving.</p>
+          <div class="comp-skill-tags">
+            <span class="comp-skill-tag">Cross-functional Coordination</span>
+            <span class="comp-skill-tag">ClickUp</span>
+          </div>
+        </div>
+
+        <div class="comp-card">
+          <div class="comp-icon amber">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
+          </div>
+          <h3>Integration &amp; API Mapping</h3>
+          <p class="comp-card-desc">Defining data flows, trigger logic, and synchronization rules across integrated systems to ensure consistent and accurate data movement.</p>
+          <div class="comp-skill-tags">
+            <span class="comp-skill-tag">API Mapping</span>
+            <span class="comp-skill-tag">Data Validation</span>
+            <span class="comp-skill-tag">SQL</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- 05 TOOLS & TECHNOLOGIES -->
+<section class="section warm tools-section" id="tools" aria-labelledby="tools-title">
+  <div class="wrap">
+    <div class="index-grid sec-head">
+      <div class="rail section-label"><span class="sec-num">05</span>Tools &amp; Technologies</div>
+      <h2 class="content section-title" id="tools-title">What I Use to Support My Work</h2>
+    </div>
+
+    <div class="index-grid">
+      <div class="content tools-grid">
+        <div class="tool-item">
+          <span class="tool-name">draw.io (BPMN 2.0)</span>
+          <span class="tool-category">Business Analysis</span>
+        </div>
+        <div class="tool-item">
+          <span class="tool-name">Figma</span>
+          <span class="tool-category">UI Design Support</span>
+        </div>
+        <div class="tool-item">
+          <span class="tool-name">ClickUp</span>
+          <span class="tool-category">Project Management</span>
+        </div>
+        <div class="tool-item">
+          <span class="tool-name">Microsoft Office</span>
+          <span class="tool-category">Documentation &amp; Reporting</span>
+        </div>
+        <div class="tool-item">
+          <span class="tool-name">SQL</span>
+          <span class="tool-category">Data Analysis</span>
+        </div>
+        <div class="tool-item">
+          <span class="tool-name">Microsoft Excel</span>
+          <span class="tool-category">Data Analysis</span>
+        </div>
+        <div class="tool-item">
+          <span class="tool-name">Looker Studio</span>
+          <span class="tool-category">Data Visualization</span>
+        </div>
+        <div class="tool-item">
+          <span class="tool-name">Google Colab</span>
+          <span class="tool-category">Data Analysis &amp; ML Experimentation</span>
+        </div>
+        <div class="tool-item">
+          <span class="tool-name">Streamlit</span>
+          <span class="tool-category">Data App Development</span>
+        </div>
+        <div class="tool-item">
+          <span class="tool-name">Python</span>
+          <span class="tool-category">Programming</span>
         </div>
       </div>
     </div>
-
   </div>
 </section>
 
-<!-- TOOLS & TECHNOLOGIES -->
-<section class="section tools-section" id="tools">
+
+<!-- 06 CONTACT -->
+<section class="closing on-navy" id="contact" aria-labelledby="contact-title">
   <div class="wrap">
-    <div class="section-label">Tools &amp; Technologies</div>
-    <h2 class="section-title">What I Use to Support My Work</h2>
-
-    <div class="tools-grid">
-<div class="tool-item">
-  <span class="tool-name">draw.io (BPMN 2.0)</span>
-  <span class="tool-category">Business Analysis</span>
-</div>
-<div class="tool-item">
-  <span class="tool-name">Figma</span>
-  <span class="tool-category">UI Design Support</span>
-</div>
-<div class="tool-item">
-  <span class="tool-name">ClickUp</span>
-  <span class="tool-category">Project Management</span>
-</div>
-<div class="tool-item">
-  <span class="tool-name">Microsoft Office</span>
-  <span class="tool-category">Documentation &amp; Reporting</span>
-</div>
-<div class="tool-item">
-  <span class="tool-name">SQL</span>
-  <span class="tool-category">Data Analysis</span>
-</div>
-<div class="tool-item">
-  <span class="tool-name">Microsoft Excel</span>
-  <span class="tool-category">Data Analysis</span>
-</div>
-<div class="tool-item">
-  <span class="tool-name">Looker Studio</span>
-  <span class="tool-category">Data Visualization</span>
-</div>
-<div class="tool-item">
-  <span class="tool-name">Google Colab</span>
-  <span class="tool-category">Data Analysis &amp; ML Experimentation</span>
-</div>
-<div class="tool-item">
-  <span class="tool-name">Streamlit</span>
-  <span class="tool-category">Data App Development</span>
-</div>
-
-<div class="tool-item">
-  <span class="tool-name">Python</span>
-  <span class="tool-category">Programming</span>
-</div>
+    <div class="index-grid sec-head">
+      <div class="rail section-label"><span class="sec-num">06</span>Contact</div>
+      <h2 class="content section-title" id="contact-title">How We Can Connect</h2>
     </div>
-  </div>
-</section>
-
-
-<!-- CONTACT -->
-<div class="closing" id="contact">
-  <div class="wrap">
-    <div class="section-label">Contact</div>
-    <h2 class="section-title">How We Can Connect</h2>
 
     <div class="contact-links">
-      <a href="mailto:shintyadhita.wputri@gmail.com" class="contact-link">
-        ✉
-      </a>
-      <a href="https://www.linkedin.com/in/shintyadhita" target="_blank" class="contact-link">
-        in
-      </a>
-      <a href="https://wa.me/6285287888999" class="contact-link">
-        ✆
-      </a>
+          <a href="mailto:shintyadhita.wputri@gmail.com" class="contact-link">
+            <span class="contact-glyph" aria-hidden="true">✉</span>
+            Email
+          </a>
+          <a href="https://www.linkedin.com/in/shintyadhita" target="_blank" rel="noopener" class="contact-link">
+            <span class="contact-glyph" aria-hidden="true">in</span>
+            LinkedIn
+          </a>
+          <a href="https://wa.me/6285287888999" class="contact-link">
+            <span class="contact-glyph" aria-hidden="true">✆</span>
+            WhatsApp
+          </a>
     </div>
 
     <p class="closing-note">Available for onsite, hybrid, and remote roles.</p>
   </div>
-</div>
+</section>
 
+</main>
 
 <!-- FOOTER -->
 <footer>
-  <p>© 2026 Shintyadhita Putri</p>
-  <p>Indonesia</p>
+  <div class="wrap footer-inner">
+    <p>© 2026 Shintyadhita Putri</p>
+    <p>Indonesia</p>
+  </div>
 </footer>
+
+<script>
+  (function () {
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* ── Mobile navigation ─────────────────────────────── */
+    var btn = document.querySelector('.nav-toggle');
+    var links = document.getElementById('nav-links');
+
+    function closeMenu() {
+      links.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+      btn.setAttribute('aria-label', 'Open menu');
+    }
+
+    btn.addEventListener('click', function () {
+      var open = links.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open);
+      btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    });
+
+    links.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') closeMenu();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeMenu();
+    });
+
+    /* ── Expand / collapse ─────────────────────────────── */
+    var toggles = document.querySelectorAll('.x-toggle');
+
+    function panelOf(toggle) {
+      return document.getElementById(toggle.getAttribute('aria-controls'));
+    }
+
+    function setLabel(toggle, open) {
+      var label = toggle.querySelector('[data-label-open]');
+      if (label) label.textContent = open ? label.dataset.labelOpen : label.dataset.labelClosed;
+    }
+
+    function setOpen(toggle, open) {
+      var panel = panelOf(toggle);
+      var inner = panel.firstElementChild;
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      setLabel(toggle, open);
+
+      if (open) {
+        inner.removeAttribute('hidden');
+        void panel.offsetHeight;          // commit the collapsed state so the opening transitions
+        panel.classList.add('is-open');
+      } else {
+        panel.classList.remove('is-open');
+        var hide = function () {
+          if (toggle.getAttribute('aria-expanded') === 'false') inner.setAttribute('hidden', 'until-found');
+        };
+        if (reduceMotion) hide(); else setTimeout(hide, 240);
+
+        // Bring the entry back into view if its header scrolled away
+        var item = toggle.closest('[data-x-item]');
+        if (item && item.getBoundingClientRect().top < 0) {
+          item.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+        }
+      }
+    }
+
+    toggles.forEach(function (toggle) {
+      var inner = panelOf(toggle).firstElementChild;
+      inner.setAttribute('hidden', 'until-found');   // collapsed by default; content stays findable
+
+      toggle.addEventListener('click', function () {
+        setOpen(toggle, toggle.getAttribute('aria-expanded') !== 'true');
+      });
+
+      // Find-in-page reveals hidden content: keep the toggle in sync
+      inner.addEventListener('beforematch', function () {
+        toggle.setAttribute('aria-expanded', 'true');
+        setLabel(toggle, true);
+        panelOf(toggle).classList.add('is-open');
+      });
+    });
+
+    function openCase(id) {
+      var article = document.getElementById(id);
+      if (!article) return;
+      var toggle = article.querySelector('.x-toggle');
+      if (toggle && toggle.getAttribute('aria-expanded') !== 'true') setOpen(toggle, true);
+    }
+
+    // "→ Case study 0X" links open the case study they point to
+    document.querySelectorAll('a[data-open-case]').forEach(function (a) {
+      a.addEventListener('click', function () { openCase(a.getAttribute('href').slice(1)); });
+    });
+
+    // A shared link such as #case-finance opens that case study
+    if (location.hash.indexOf('#case-') === 0) openCase(location.hash.slice(1));
+
+    /* ── Current section in the navigation ─────────────── */
+    if ('IntersectionObserver' in window) {
+      var map = { about: 'about', experience: 'experience', projects: 'projects', skills: 'skills', tools: 'skills', contact: 'contact' };
+      var navLinks = {};
+      links.querySelectorAll('a').forEach(function (a) { navLinks[a.getAttribute('href').slice(1)] = a; });
+
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          var key = map[entry.target.id];
+          Object.keys(navLinks).forEach(function (k) {
+            if (k === key) navLinks[k].setAttribute('aria-current', 'true');
+            else navLinks[k].removeAttribute('aria-current');
+          });
+        });
+      }, { rootMargin: '-45% 0px -50% 0px' });
+
+      Object.keys(map).forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) observer.observe(el);
+      });
+    }
+  })();
+</script>
 
 </body>
 </html>
