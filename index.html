@@ -36,6 +36,7 @@
     --cream:       #F9F7F3;
     --warm-gray:   #F2EFE9;
     --white:       #FFFFFF;
+    --paper:       #FFFDF9;   /* warm white for light sections */
     --text:        #1A1A1A;
     --text-mid:    #4A4A4A;
     --text-muted:  #6B665E;
@@ -174,6 +175,7 @@
   .section { padding: 96px 0; }
   .section.cream     { background: var(--cream); }
   .section.warm      { background: var(--warm-gray); }
+  .section.white     { background: var(--paper); }
   .section.navy,
   .closing           { background: var(--navy); color: var(--white); }
 
@@ -918,7 +920,7 @@
     transition: background-color 150ms var(--ease);
   }
 
-  .comp-card:hover { background: var(--white); }
+  .comp-card:hover { background: var(--cream); }
 
   .comp-icon {
     width: 36px;
@@ -1009,69 +1011,53 @@
   }
 
   /* ── 06 CONTACT ────────────────────────────────────────── */
-  
-/* ── 06 CONTACT ────────────────────────────────────────── */
-.closing {
-  padding: 80px 0 72px;
-}
+  .closing { padding: 96px 0 80px; }
 
-.closing .sec-head {
-  margin-bottom: 48px;
-}
+  .contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
 
-.contact-links {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 14px;
-  margin-bottom: 28px;
-}
+  .contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    height: 48px;
+    padding: 0 20px 0 14px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--on-navy);
+    text-decoration: none;
+    transition: background-color 150ms var(--ease), border-color 150ms var(--ease);
+  }
 
-.contact-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  min-width: 150px;
-  height: 50px;
-  padding: 0 22px;
-  background: rgba(255,255,255,0.055);
-  border: 1px solid rgba(255,255,255,0.18);
-  border-radius: 10px;
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--on-navy);
-  text-decoration: none;
-  transition: background-color 150ms var(--ease),
-              border-color 150ms var(--ease);
-}
+  .contact-link:hover {
+    background: rgba(255,255,255,0.12);
+    border-color: rgba(255,255,255,0.4);
+  }
 
-.contact-link:hover {
-  background: rgba(255,255,255,0.12);
-  border-color: rgba(255,255,255,0.4);
-}
+  .contact-glyph {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px; height: 26px;
+    border-radius: 6px;
+    background: rgba(74,144,217,0.18);
+    color: var(--ba-on-navy);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+  }
 
-.contact-glyph {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 6px;
-  background: rgba(74,144,217,0.18);
-  color: var(--ba-on-navy);
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1;
-}
-
-.closing-note {
-  margin-top: 32px;
-  text-align: center;
-  font-size: 14px;
-  color: var(--on-navy-muted);
-}
+  .closing-note {
+    margin-top: 32px;
+    font-size: 14px;
+    color: var(--on-navy-muted);
+  }
 
   /* ── FOOTER ────────────────────────────────────────────── */
   footer {
@@ -1263,6 +1249,7 @@
 
     .contact-links { flex-direction: column; }
     .contact-link { width: 100%; }
+    .closing-note { margin-top: 24px; }
 
     .footer-inner { flex-direction: column; gap: 4px; text-align: center; }
   }
@@ -1318,7 +1305,7 @@
 
 
 <!-- 01 ABOUT -->
-<section class="section warm about-section" id="about" aria-labelledby="about-title">
+<section class="section white about-section" id="about" aria-labelledby="about-title">
   <div class="wrap">
     <div class="index-grid about-layout">
       <div class="rail section-label about-label"><span class="sec-num">01</span>About</div>
@@ -1678,7 +1665,7 @@
 
 
 <!-- 03 CASE STUDIES -->
-<section class="section warm" id="projects" aria-labelledby="projects-title">
+<section class="section cream" id="projects" aria-labelledby="projects-title">
   <div class="wrap">
     <div class="index-grid sec-head">
       <div class="rail section-label"><span class="sec-num">03</span>Case Studies</div>
@@ -2032,7 +2019,7 @@
 
 
 <!-- 04 SKILLS / CORE COMPETENCIES -->
-<section class="section cream" id="skills" aria-labelledby="skills-title">
+<section class="section white" id="skills" aria-labelledby="skills-title">
   <div class="wrap">
     <div class="index-grid sec-head">
       <div class="rail section-label"><span class="sec-num">04</span>Core Competencies</div>
@@ -2128,7 +2115,7 @@
 
 
 <!-- 05 TOOLS & TECHNOLOGIES -->
-<section class="section warm tools-section" id="tools" aria-labelledby="tools-title">
+<section class="section cream tools-section" id="tools" aria-labelledby="tools-title">
   <div class="wrap">
     <div class="index-grid sec-head">
       <div class="rail section-label"><span class="sec-num">05</span>Tools &amp; Technologies</div>
@@ -2183,7 +2170,6 @@
 </section>
 
 
-
 <!-- 06 CONTACT -->
 <section class="closing on-navy" id="contact" aria-labelledby="contact-title">
   <div class="wrap">
@@ -2203,11 +2189,13 @@
             <span class="contact-glyph" aria-hidden="true">in</span>
             LinkedIn
           </a>
-          <a href="https://wa.me/6285287888999" class="contact-link">
+          <a href="https://wa.me/6285287888999" target="_blank" rel="noopener" class="contact-link">
             <span class="contact-glyph" aria-hidden="true">✆</span>
             WhatsApp
           </a>
         </div>
+
+        <p class="closing-note">Available for onsite, hybrid, and remote roles.</p>
       </div>
     </div>
   </div>
