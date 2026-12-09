@@ -30,8 +30,8 @@
     --pink-soft: #FBE7EE;
     --serif: 'Fraunces', Georgia, serif;
     --sans: 'DM Sans', system-ui, sans-serif;
-    --left: 128px;
-    --rail: 64px;
+    --left: max(128px, calc((100vw - 1320px) / 2));
+    --rail: calc(var(--left) - 64px);
     --max: 1040px;
     --band: #16233F;
     --surface: #FFFFFF;
@@ -55,7 +55,7 @@
     --nav-bg: rgba(14,20,36,0.88);
     color-scheme: dark;
   }
-  [data-theme="dark"] .doc, [data-theme="dark"] .bpmn { background: #DCE7F7; border-color: transparent; --navy: #16233F; --line: #BFCDE3; --pink-soft: #F6D3E1; --pink: #C0447A; box-shadow: 0 18px 40px -14px rgba(0,0,0,0.6); }
+  [data-theme="dark"] .doc, [data-theme="dark"] .bpmn { background: #DCE7F7; border-color: transparent; --navy: #16233F; --line: #BFCDE3; --pink-soft: #F6D3E1; --pink: #A8336A; box-shadow: 0 18px 40px -14px rgba(0,0,0,0.6); }
   [data-theme="dark"] .doc .tag { background: #16233F; }
   [data-theme="dark"] .portrait { box-shadow: 0 30px 60px -20px rgba(0,0,0,0.6); }
   [data-theme="dark"] .btn.ghost:hover { background: rgba(236,141,177,0.12); }
@@ -73,10 +73,8 @@
   a { color: inherit; }
 
   /* ---------- nav ---------- */
-  nav { position: fixed; inset: 0 0 auto 0; z-index: 50; height: 72px; display: flex; align-items: center; justify-content: space-between; padding: 0 48px; background: var(--nav-bg); backdrop-filter: blur(10px); border-bottom: 1px solid transparent; transition: border-color 200ms; }
+  nav { position: fixed; inset: 0 0 auto 0; z-index: 50; height: 72px; display: flex; align-items: center; justify-content: flex-end; padding: 0 48px; background: var(--nav-bg); backdrop-filter: blur(10px); border-bottom: 1px solid transparent; transition: border-color 200ms; }
   nav.scrolled { border-bottom-color: var(--line); }
-  .mark { font-family: var(--serif); font-size: 21px; color: var(--navy); text-decoration: none; }
-  .mark i { color: var(--pink); }
   nav ul { display: flex; gap: 36px; list-style: none; }
   nav ul a { font-size: 14px; color: var(--muted); text-decoration: none; transition: color 150ms; }
   nav ul a:hover, nav ul a.on { color: var(--navy); }
@@ -105,8 +103,6 @@
   .btn.solid:hover { background: #BC2560; box-shadow: 0 14px 28px -8px rgba(212,47,110,0.6); }
   .btn .arr { transition: transform 200ms; }
   .btn:hover .arr { transform: translateX(4px); }
-  .btn.solid.navy { background: var(--band); }
-  .btn.solid.navy:hover { background: #22325A; }
   .btn.ghost { border: 1px dashed var(--pink); color: var(--pink); }
   .btn.ghost:hover { background: var(--pink-soft); border-style: solid; }
 
@@ -221,14 +217,6 @@
   .res { border-left: 3px solid var(--pink); padding: 4px 0 4px 18px; margin-top: 4px; font-size: 15.5px; color: var(--ink); max-width: 42rem; }
   .res b { display: block; font-size: 11.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--pink); margin-bottom: 2px; }
 
-  .earlier { margin-top: 24px; padding-top: 48px; border-top: 1px solid var(--line); }
-  .earlier h3 { font-family: var(--serif); font-weight: 400; font-size: 26px; color: var(--navy); margin-bottom: 24px; }
-  .earlier-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-  .mini { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 28px; transition: transform 250ms, box-shadow 250ms; }
-  .mini:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -24px rgba(22,35,63,0.3); }
-  .mini .who { font-size: 13.5px; color: var(--muted); margin-bottom: 8px; }
-  .mini h4 { font-family: var(--serif); font-weight: 400; font-size: 21px; line-height: 1.3; color: var(--navy); margin-bottom: 10px; }
-  .mini p { font-size: 15px; }
 
   /* ---------- how I work (interactive, navy band) ---------- */
   .how { position: relative; z-index: 3; background: var(--band); color: rgba(255,255,255,0.82); padding: 112px 48px 112px var(--left); }
@@ -315,6 +303,7 @@
     .stat strong { font-size: 32px; }
     .stat span { font-size: 13px; }
     .about, .job, .how-grid, .case-body { grid-template-columns: 1fr; gap: 16px; }
+    .skills, .creds { grid-template-columns: 1fr; }
     .case { padding: 26px 22px 28px; }
     .case-head { grid-template-columns: auto 1fr; gap: 14px; }
     .case-head .pill { grid-column: 1 / -1; justify-self: start; }
@@ -329,7 +318,6 @@
     .facts dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
     .facts dd { font-size: 14px; line-height: 1.3; }
     .facts div::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--pink); flex-shrink: 0; }
-    .steps, .skills, .creds, .earlier-grid { grid-template-columns: 1fr; }
     .panel-wrap { display: none; }
     .step-list button { font-size: 17px; padding-left: 0; }
     .step-list button.on { padding-left: 0; }
@@ -366,7 +354,6 @@
 <script>document.documentElement.classList.add('js');</script>
 
 <nav id="nav">
-  <span></span>
   <div class="nav-r">
   <ul id="menu">
     <li><a href="#about">About</a></li>
@@ -403,7 +390,7 @@
       </div>
     </div>
 
-    <div class="stage" id="stage" aria-hidden="false">
+    <div class="stage" id="stage">
       <div class="arch" aria-hidden="true"></div>
       <div class="portrait"><img src="img/portfolio_photo.jpg" alt="Shintyadhita Putri" /></div>
 
