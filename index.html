@@ -61,6 +61,9 @@
   [data-theme="dark"] .btn.ghost:hover { background: rgba(236,141,177,0.12); }
   [data-theme="dark"] .dock .status i { box-shadow: 0 0 0 4px rgba(63,164,106,0.25); }
   body, nav, .case, .skill, .sheet, .tg, .chips span { transition: background-color 300ms, color 300ms, border-color 300ms; }
+  .cap { min-width: 0; font-size: 13.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: opacity 250ms, transform 250ms; }
+  .cap b { font-weight: 600; color: var(--navy); }
+  .cap.swap { opacity: 0; transform: translateY(-4px); }
   .nav-r { display: flex; align-items: center; gap: 28px; }
   .theme-btn { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--navy); display: grid; place-items: center; cursor: pointer; transition: transform 300ms, background 300ms; }
   .theme-btn:hover { transform: rotate(-20deg); }
@@ -73,7 +76,7 @@
   a { color: inherit; }
 
   /* ---------- nav ---------- */
-  nav { position: fixed; inset: 0 0 auto 0; z-index: 50; height: 72px; display: flex; align-items: center; justify-content: flex-end; padding: 0 48px; background: var(--nav-bg); backdrop-filter: blur(10px); border-bottom: 1px solid transparent; transition: border-color 200ms; }
+  nav { position: fixed; inset: 0 0 auto 0; z-index: 50; height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0 48px; background: var(--nav-bg); backdrop-filter: blur(10px); border-bottom: 1px solid transparent; transition: border-color 200ms; }
   nav.scrolled { border-bottom-color: var(--line); }
   nav ul { display: flex; gap: 36px; list-style: none; }
   nav ul a { font-size: 14px; color: var(--muted); text-decoration: none; transition: color 150ms; }
@@ -292,6 +295,7 @@
     nav ul { display: none; position: absolute; top: 72px; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--bg); border-bottom: 1px solid var(--line); padding: 8px 20px 16px 56px; }
     nav ul.open { display: flex; }
     nav ul a { display: block; padding: 10px 0; font-size: 16px; }
+    .cap { font-size: 12px; }
     .menu-btn { display: inline-flex; align-items: center; justify-content: center; }
     .block, .end, .how { padding: 80px 20px 80px var(--left); }
     .node.gw { top: 88px; }
@@ -331,6 +335,7 @@
     .dock .btn.ghost { display: none; }
   }
   @media (max-width: 520px) {
+    .cap { white-space: normal; font-size: 11.5px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
     body { font-size: 15.5px; }
     .hero h1 { font-size: clamp(34px, 10.5vw, 42px); margin-bottom: 20px; }
     .hero .lede { font-size: 16.5px; margin-bottom: 28px; }
@@ -370,6 +375,7 @@
 <script>document.documentElement.classList.add('js');</script>
 
 <nav id="nav">
+  <p class="cap" id="cap" aria-live="off"><span>Systems do what they're told</span> · <b>I make sure they're told right.</b></p>
   <div class="nav-r">
   <ul id="menu">
     <li><a href="#about">About</a></li>
@@ -708,7 +714,27 @@
     menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') { menu.classList.remove('open'); btn.setAttribute('aria-expanded', false); } });
     var links = {}; menu.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
 
+    var cap = document.getElementById('cap'), capKey = 'top';
+    var caps = {
+      top: ["Systems do what they're told", "I make sure they're told right."],
+      about: ['About', 'the analyst behind the specs'],
+      work: ['Case studies', 'how requirements became systems'],
+      how: ['How I work', 'from requirement to go-live'],
+      experience: ['Experience', 'where learning turned into practice'],
+      skills: ['Toolkit', 'what I bring to the table'],
+      credentials: ['Background', 'education & recognition'],
+      contact: ['Contact', "let's talk"]
+    };
+    var capIds = Object.keys(caps).filter(function (k) { return k !== 'top'; });
+    function setCap(k) {
+      if (k === capKey) return; capKey = k;
+      cap.classList.add('swap');
+      setTimeout(function () { cap.innerHTML = '<span>' + caps[k][0] + '</span> · <b>' + caps[k][1] + '</b>'; cap.classList.remove('swap'); }, 200);
+    }
     function update() {
+      var ck = 'top';
+      capIds.forEach(function (id) { var el = document.getElementById(id); if (el && el.getBoundingClientRect().top < window.innerHeight * 0.4) ck = id; });
+      setCap(ck);
       nav.classList.toggle('scrolled', window.scrollY > 10);
       var r = rail.getBoundingClientRect();
       fill.style.height = Math.min(Math.max(window.innerHeight * 0.55 - r.top, 0), r.height) + 'px';
