@@ -393,7 +393,7 @@
 <script>document.documentElement.classList.add('js');</script>
 
 <nav id="nav">
-  <p class="cap" id="cap" aria-live="off"><span>Shintyadhita Putri</span> · <b>System Analyst based in Jakarta</b></p>
+  <p class="cap" id="cap" aria-live="off"></p>
   <div class="nav-r">
   <ul id="menu">
     <li><a href="#about">About</a></li>
@@ -735,7 +735,7 @@
 
     var cap = document.getElementById('cap'), capKey = 'top';
     var caps = {
-      top: ['Shintyadhita Putri', 'System Analyst based in Jakarta'],
+      top: null,
       about: ['About', 'the analyst behind the specs'],
       work: ['Case studies', 'how requirements became systems'],
       how: ['How I work', 'from requirement to go-live'],
@@ -748,7 +748,7 @@
     function setCap(k) {
       if (k === capKey) return; capKey = k;
       cap.classList.add('swap');
-      setTimeout(function () { cap.innerHTML = '<span>' + caps[k][0] + '</span> · <b>' + caps[k][1] + '</b>'; cap.classList.remove('swap'); }, 200);
+      setTimeout(function () { cap.innerHTML = caps[k] ? '<span>' + caps[k][0] + '</span> · <b>' + caps[k][1] + '</b>' : ''; cap.classList.remove('swap'); }, 200);
     }
     function update() {
       var ck = 'top';
