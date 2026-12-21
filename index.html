@@ -374,9 +374,22 @@
     .float > *, .seal svg, .marquee .track { animation: none; }
     .js .reveal { opacity: 1; transform: none; transition: none; }
   }
+
+  /* ===== Option A: storybook touches ===== */
+  body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 9999; opacity: .5; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .28 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  [data-theme="dark"] body::after { mix-blend-mode: screen; opacity: .35; }
+  .case, .skill, .portrait-frame { border-color: transparent !important; }
+  .case::before, .skill::before { content: ""; position: absolute; inset: -2px; border: 1.6px solid var(--navy); border-radius: inherit; filter: url(#rough); opacity: .55; pointer-events: none; }
+  .skill { position: relative; }
+  h2 i { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M2 9 C40 3 80 12 120 6 S180 4 198 8' fill='none' stroke='%23D42F6E' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") left 100% / 100% 12px no-repeat; padding-bottom: 6px; }
+  .eyebrow .rn { font-family: var(--serif); font-style: italic; text-transform: none; letter-spacing: 0; font-size: 1.25em; margin-right: 10px; color: var(--pink); }
+  .job { border-top: none !important; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 6' preserveAspectRatio='none'%3E%3Cpath d='M1 3 C100 1 200 5 300 2 S390 4 399 3' fill='none' stroke='%2316233F' stroke-opacity='.35' stroke-width='1.4'/%3E%3C/svg%3E") top / 100% 6px no-repeat; }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter></svg>
+
 <script>document.documentElement.classList.add('js');</script>
 
 <nav id="nav">
@@ -473,7 +486,7 @@
     <span class="node gw" aria-hidden="true"></span>
     <div class="inner about">
       <div class="reveal about-head">
-        <span class="eyebrow">About</span>
+        <span class="eyebrow"><span class="rn">i.</span>About</span>
         <h2>Hello, I'm <i>Shintyadhita Putri.</i></h2>
         <dl class="facts">
           <div><dt>Currently</dt><dd>System Analyst at Mekari</dd></div>
@@ -497,7 +510,7 @@
     <span class="node gw" aria-hidden="true"></span>
     <div class="inner">
       <div class="reveal">
-        <span class="eyebrow">Case Studies</span>
+        <span class="eyebrow"><span class="rn">ii.</span>Case Studies</span>
         <h2>How I Work Through <i>Real Projects</i></h2>
         <p class="intro">The business areas, integrations, and contributions behind each project. Client names are kept confidential.</p>
       </div>
@@ -583,7 +596,7 @@
   <section class="how" id="how">
     <span class="node gw" aria-hidden="true"></span>
     <div class="inner reveal">
-      <span class="eyebrow">How I Work</span>
+      <span class="eyebrow"><span class="rn">iii.</span>How I Work</span>
       <h2>From Requirement <i>to Go-Live</i></h2>
       <p class="intro">Four stages I go through in most projects. Select one to see what it involves.</p>
     </div>
@@ -611,7 +624,7 @@
     <span class="node gw" aria-hidden="true"></span>
     <div class="inner">
       <div class="reveal">
-        <span class="eyebrow">Experience</span>
+        <span class="eyebrow"><span class="rn">iv.</span>Experience</span>
         <h2>Where I Turned Learning <i>into Practice</i></h2>
       </div>
       <article class="job reveal">
@@ -655,7 +668,7 @@
     <span class="node gw" aria-hidden="true"></span>
     <div class="inner">
       <div class="reveal">
-        <span class="eyebrow">Core Competencies</span>
+        <span class="eyebrow"><span class="rn">v.</span>Core Competencies</span>
         <h2>What I Bring <i>to the Table</i></h2>
       </div>
       <div class="skills reveal">
@@ -675,7 +688,7 @@
     <span class="node gw" aria-hidden="true"></span>
     <div class="inner">
       <div class="reveal">
-        <span class="eyebrow">Education &amp; Recognition</span>
+        <span class="eyebrow"><span class="rn">vi.</span>Education &amp; Recognition</span>
         <h2>Education <i>&amp; Recognition</i></h2>
       </div>
       <div class="creds reveal">
@@ -692,7 +705,7 @@
   <section class="end" id="contact">
     <span class="node" aria-hidden="true"></span>
     <div class="inner reveal">
-      <span class="eyebrow">Contact</span>
+      <span class="eyebrow"><span class="rn">vii.</span>Contact</span>
       <h2>How We Can <i>Connect</i></h2>
       <p class="intro">I'm open to Business Analyst, System Analyst, and IT consulting roles, available for onsite, hybrid, and remote work. Email is the fastest way to reach me.</p>
       <div class="ctas">
